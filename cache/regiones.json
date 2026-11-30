@@ -2487,6 +2487,10 @@
   "mu": "Iznalloz",
   "pr": "Granada"
  },
+ "37.407,-4.631": {
+  "mu": "Moriles",
+  "pr": "Córdoba"
+ },
  "37.407,-5.993": {
   "mu": "Sevilla",
   "pr": "Sevilla"
@@ -3532,6 +3536,10 @@
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "37.983,-1.106": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "37.983,-1.107": {
   "mu": "Murcia",
   "pr": "Murcia"
@@ -3540,7 +3548,19 @@
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "37.984,-1.101": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "37.984,-1.103": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "37.985,-1.086": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "37.985,-1.096": {
   "mu": "Murcia",
   "pr": "Murcia"
  },
@@ -3551,6 +3571,10 @@
  "37.986,-0.678": {
   "mu": "Torrevieja",
   "pr": "Alicante"
+ },
+ "37.986,-1.091": {
+  "mu": "Murcia",
+  "pr": "Murcia"
  },
  "37.986,-1.093": {
   "mu": "Murcia",
@@ -3600,6 +3624,10 @@
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "37.993,-1.131": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "37.994,-1.033": {
   "mu": "Murcia",
   "pr": "Murcia"
@@ -3616,6 +3644,10 @@
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "37.996,-1.134": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "37.997,-1.126": {
   "mu": "Murcia",
   "pr": "Murcia"
@@ -3628,11 +3660,43 @@
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "37.999,-1.138": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.000,-1.121": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.002,-1.077": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.002,-1.154": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "38.003,-1.129": {
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "38.003,-1.146": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "38.004,-1.171": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.005,-1.135": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.005,-1.143": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.006,-1.079": {
   "mu": "Murcia",
   "pr": "Murcia"
  },
@@ -3652,9 +3716,33 @@
   "mu": "Montoro",
   "pr": "Córdoba"
  },
+ "38.008,-1.061": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.008,-1.064": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.008,-1.139": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.008,-1.146": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "38.008,-3.429": {
   "mu": "Baeza",
   "pr": "Jaén"
+ },
+ "38.010,-1.058": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.010,-1.081": {
+  "mu": "Murcia",
+  "pr": "Murcia"
  },
  "38.010,-1.131": {
   "mu": "Murcia",
@@ -3668,9 +3756,21 @@
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "38.011,-1.132": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "38.011,-4.046": {
   "mu": "Andújar",
   "pr": "Jaén"
+ },
+ "38.012,-1.056": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.012,-1.151": {
+  "mu": "Murcia",
+  "pr": "Murcia"
  },
  "38.012,-1.166": {
   "mu": "Murcia",
@@ -3680,15 +3780,35 @@
   "mu": "Montoro",
   "pr": "Córdoba"
  },
+ "38.013,-1.082": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.013,-1.123": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "38.013,-3.386": {
   "mu": "Úbeda",
   "pr": "Jaén"
+ },
+ "38.014,-1.054": {
+  "mu": "Murcia",
+  "pr": "Murcia"
  },
  "38.014,-1.101": {
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "38.014,-1.118": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "38.014,-1.133": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.014,-1.135": {
   "mu": "Murcia",
   "pr": "Murcia"
  },
@@ -3699,6 +3819,10 @@
  "38.016,-0.699": {
   "mu": "Torrevieja",
   "pr": "Alicante"
+ },
+ "38.016,-1.053": {
+  "mu": "Murcia",
+  "pr": "Murcia"
  },
  "38.016,-1.162": {
   "mu": "Murcia",
@@ -3712,7 +3836,15 @@
   "mu": "Albudeite",
   "pr": "Murcia"
  },
+ "38.017,-1.084": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "38.017,-1.136": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.017,-1.137": {
   "mu": "Murcia",
   "pr": "Murcia"
  },
@@ -3721,6 +3853,10 @@
   "pr": "Murcia"
  },
  "38.017,-1.161": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.018,-1.051": {
   "mu": "Murcia",
   "pr": "Murcia"
  },
@@ -3740,6 +3876,10 @@
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "38.020,-1.048": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "38.020,-1.152": {
   "mu": "Murcia",
   "pr": "Murcia"
@@ -3753,6 +3893,14 @@
   "pr": "Murcia"
  },
  "38.021,-1.150": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.022,-1.046": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.022,-1.088": {
   "mu": "Murcia",
   "pr": "Murcia"
  },
@@ -17572,6 +17720,10 @@
   "pr": "Bizkaia"
  },
  "43.263,-2.929": {
+  "mu": "Bilbao",
+  "pr": "Bizkaia"
+ },
+ "43.263,-2.950": {
   "mu": "Bilbao",
   "pr": "Bizkaia"
  },

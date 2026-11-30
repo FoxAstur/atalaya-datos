@@ -1,20 +1,20 @@
-# Auditoría 2026-11-29T22:33:12+00:00
+# Auditoría 2026-11-30T16:26:45+00:00
 
 ## Resumen
 
 - comprobados_pk: 1236
 - comprobados_sentido_pk: 1020
 - con_ref: 1486
-- con_rumbo: 2744
-- con_via: 3693
-- osm_camaras: 5668
-- osm_sin_nuestro: 92
-- tramos: 356
+- con_rumbo: 2741
+- con_via: 3695
+- osm_camaras: 5669
+- osm_sin_nuestro: 97
+- tramos: 359
 
 | Tipo | Hallazgos | Graves |
 |---|---:|---:|
-| sin_su_carretera | 48 | 0 |
 | pk_lejos | 48 | 22 |
+| sin_su_carretera | 39 | 0 |
 | tramo_raro | 26 | 3 |
 | duplicado | 24 | 0 |
 | fuera_de_via | 12 | 7 |
@@ -23,57 +23,6 @@
 | sentido_dudoso | 3 | 0 |
 | salida_otra_via | 2 | 0 |
 | salida_fuera_de_via | 1 | 0 |
-
-## sin_su_carretera
-
-- [3] `sct:41.13621,1.14777` (Cataluña (SCT); N-420A PK 879.314 ) 41.13653,1.14671: no hay ninguna vía N-420A a menos de 600 m (la más cercana: N420R a 8 m)
-- [3] `sct:41.23833,1.68983` (Cataluña (SCT); C-31 PK None ) 41.23833,1.68983: no hay ninguna vía C-31 a menos de 600 m (la más cercana: camí del mas roig a 178 m)
-- [3] `sct:41.74607,2.75063` (Cataluña (SCT); N-2 PK 687.863 ) 41.74607,2.75063: no hay ninguna vía N-2 a menos de 600 m (la más cercana: NII a 10 m)
-- [3] `sct:41.82887,2.89836` (Cataluña (SCT); C-65 PK None ) 41.82887,2.89836: no hay ninguna vía C-65 a menos de 600 m (la más cercana: C65Z a 2 m)
-- [3] `sct:41.93104,2.80224` (Cataluña (SCT); N-2 PK None Ambos) 41.93130,2.80246: no hay ninguna vía N-2 a menos de 600 m (la más cercana: NII a 0 m)
-- [3] `sct:41.95648,2.83821` (Cataluña (SCT); N-2 PK None Ambos) 41.95675,2.83847: no hay ninguna vía N-2 a menos de 600 m (la más cercana: NII a 0 m)
-- [3] `sct:41.96779,2.72539` (Cataluña (SCT); N-141A PK 108.811 ) 41.96779,2.72539: no hay ninguna vía N-141A a menos de 600 m (la más cercana: N141E a 4 m)
-- [3] `sct:41.97713,2.84591` (Cataluña (SCT); N-2 PK None Ambos) 41.97649,2.84631: no hay ninguna vía N-2 a menos de 600 m (la más cercana: NII a 0 m)
-- [3] `sct:42.00113,2.84804` (Cataluña (SCT); N-2 PK None Ambos) 42.00113,2.84804: no hay ninguna vía N-2 a menos de 600 m (la más cercana: NII a 1 m)
-- [3] `sct:42.07578,1.86583` (Cataluña (SCT); C-16 PK 94.219 ) 42.07578,1.86583: no hay ninguna vía C-16 a menos de 600 m (la más cercana: C16Z a 5 m)
-- [3] `sct:42.13254,2.90333` (Cataluña (SCT); N-2 PK 736.539 ) 42.13172,2.90327: no hay ninguna vía N-2 a menos de 600 m (la más cercana: NII a 6 m)
-- [3] `sct:42.30816,2.93551` (Cataluña (SCT); N-2 PK 761.0 ) 42.30826,2.93540: no hay ninguna vía N-2 a menos de 600 m (la más cercana: NII a 5 m)
-- [3] `sct:42.37634,2.89225` (Cataluña (SCT); N-2 PK None ) 42.37635,2.89225: no hay ninguna vía N-2 a menos de 600 m (la más cercana: NII a 2 m)
-- [3] `sct:42.39079,2.88349` (Cataluña (SCT); N-2 PK None ) 42.39079,2.88349: no hay ninguna vía N-2 a menos de 600 m (la más cercana: NII a 0 m)
-- [3] `dgteq:AI-81:0.0:C:cintur` (DGT PDF cámaras; AI-81 PK 0.0 Creciente) 43.55298,-5.89478: no hay ninguna vía AI-81 a menos de 600 m (la más cercana: AS392 a 0 m)
-- [3] `dgteq:CA-3101:0.0:C:cintur` (DGT PDF cámaras; CA-3101 PK 0.0 Creciente) 36.70072,-6.16775: no hay ninguna vía CA-3101 a menos de 600 m (la más cercana: carretera de el barroso a 0 m)
-- [3] `dgteq:N-1:251.3:D:cintur` (DGT PDF cámaras; N-1 PK 251.3 Decreciente) 42.39170,-3.56494: no hay ninguna vía N-1 a menos de 600 m (la más cercana: NI a 3 m)
-- [3] `dgteq:N-1:301.0:C:cintur` (DGT PDF cámaras; N-1 PK 301.0 Creciente) 42.62888,-3.12584: no hay ninguna vía N-1 a menos de 600 m (la más cercana: NI;N232 a 0 m)
-- [3] `dgteq:N-4:556.2:C:cintur` (DGT PDF cámaras; N-4 PK 556.2 Creciente) 37.26840,-5.92750: no hay ninguna vía N-4 a menos de 600 m (la más cercana: avenida 4 de diciembre a 0 m)
-- [3] `dgteq:N-4:643.1:C:cintur` (DGT PDF cámaras; N-4 PK 643.1 Creciente) 36.66106,-6.16335: no hay ninguna vía N-4 a menos de 600 m (la más cercana: A4R a 12 m)
-- [3] `dgteq:N-620:233.0:D:cintur` (DGT PDF cámaras; N-620 PK 233.0 Decreciente) 40.99707,-5.63377: no hay ninguna vía N-620 a menos de 600 m (la más cercana: calle buenos aires a 1 m)
-- [3] `dgteq:SE-30:23.2:C:cintur` (DGT PDF cámaras; SE-30 PK 23.2 Creciente) 37.41367,-5.99711: no hay ninguna vía SE-30 a menos de 600 m (la más cercana: A8083 a 20 m)
-- [3] `dgteq:SE-30:23.2:D:cintur` (DGT PDF cámaras; SE-30 PK 23.2 Decreciente) 37.41367,-5.99711: no hay ninguna vía SE-30 a menos de 600 m (la más cercana: A8083 a 20 m)
-- [3] `dgtpdf:F:N-340A:1049.45:D` (DGT PDF radares; N-340A PK 1049.45 Decreciente) 40.47004,0.44133: no hay ninguna vía N-340A a menos de 600 m (la más cercana: N340 a 2 m)
-- [3] `dgtpdf:F:N-357B:1.219:D` (DGT PDF radares; N-357B PK 1.219 Decreciente) 36.15514,-5.44919: no hay ninguna vía N-357B a menos de 600 m (la más cercana: tertiary a 30 m)
-- [3] `dgtpdf:F:N-357B:1.64:C` (DGT PDF radares; N-357B PK 1.64 Creciente) 36.15344,-5.44881: no hay ninguna vía N-357B a menos de 600 m (la más cercana: urbanización alborán a 12 m)
-- [3] `dgtpdf:T:LZ-67:16.22:D` (DGT PDF radares; LZ-67 PK 21.724 Decreciente) 28.94915,-13.76294: no hay ninguna vía LZ-67 a menos de 600 m (la más cercana: calle valle de fenauso a 23 m)
-- [3] `dgtpdf:T:N-401A:91.62:D` (DGT PDF radares; N-401A PK 93.994 Decreciente) 39.69754,-3.96998: no hay ninguna vía N-401A a menos de 600 m (la más cercana: N401 a 0 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120027` (DGT feed; A-12 PK 93.88 Creciente) 42.44163,-2.54181: no hay ninguna vía A-12 a menos de 600 m (la más cercana: motorway_link a 17 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120039` (DGT feed; A-431 PK 29.66 Creciente) 37.80637,-5.09753: no hay ninguna vía A-431 a menos de 600 m (la más cercana: A431A a 1 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120131` (DGT feed; A-220 PK 1.596 Creciente) 41.46667,-1.36487: no hay ninguna vía A-220 a menos de 600 m (la más cercana: A220A a 1 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120249` (DGT feed; EX-108 PK 90.759 Decreciente) 39.99947,-6.54911: no hay ninguna vía EX-108 a menos de 600 m (la más cercana: EX109 a 5 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120341` (DGT feed; N-357 PK 3.013 Creciente) 36.14450,-5.44100: no hay ninguna vía N-357 a menos de 600 m (la más cercana: primary a 1 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120343` (DGT feed; N-357 PK 3.515 Creciente) 36.14000,-5.44120: no hay ninguna vía N-357 a menos de 600 m (la más cercana: primary a 0 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120345` (DGT feed; N-357 PK 3.91 Creciente) 36.13657,-5.44116: no hay ninguna vía N-357 a menos de 600 m (la más cercana: primary a 6 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120348` (DGT feed; N-357 PK 5.528 Creciente) 36.12599,-5.44202: no hay ninguna vía N-357 a menos de 600 m (la más cercana: primary a 5 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120411` (DGT feed; N-1 PK 271.7 Creciente) 42.49130,-3.36670: no hay ninguna vía N-1 a menos de 600 m (la más cercana: NI a 5 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120506` (DGT feed; N-1 PK 303.8 Creciente) 42.63920,-3.10340: no hay ninguna vía N-1 a menos de 600 m (la más cercana: NI a 0 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120582` (DGT feed; N-344 PK 126.6 Creciente) 38.78386,-0.89125: no hay ninguna vía N-344 a menos de 600 m (la más cercana: N344A a 0 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120622` (DGT feed; A-30 PK 136.028 Decreciente) 38.02354,-1.16474: no hay ninguna vía A-30 a menos de 600 m (la más cercana: A7 a 1 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120662` (DGT feed; A-42 PK 55.7 Decreciente) 39.98639,-3.86466: no hay ninguna vía A-42 a menos de 600 m (la más cercana: AP41 a 265 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120673` (DGT feed; N-1 PK 302.68 Decreciente) 42.63090,-3.11010: no hay ninguna vía N-1 a menos de 600 m (la más cercana: NI a 6 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120675` (DGT feed; N-1 PK 301.0 Creciente) 42.62890,-3.12580: no hay ninguna vía N-1 a menos de 600 m (la más cercana: NI;N232 a 2 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_120687` (DGT feed; A-30 PK 122.896 Creciente) 38.11197,-1.23945: no hay ninguna vía A-30 a menos de 600 m (la más cercana: MU32 a 0 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_163325` (DGT feed; A-70 PK 6.494 Decreciente) 38.41502,-0.44890: no hay ninguna vía A-70 a menos de 600 m (la más cercana: residential a 47 m)
-- [3] `dgt:GUID_CABINACINEMOMETRO_165292` (DGT feed; A-7053 PK 11.1 Creciente) 36.54829,-4.67377: no hay ninguna vía A-7053 a menos de 600 m (la más cercana: camino viejo de coín a 2 m)
-- [3] `ansr:IC20:6.6:E` (Portugal: ANSR (red SINCRO); IC20 PK 6.6 Este-Oeste) 38.64899,-9.22867: no hay ninguna vía IC20 a menos de 600 m (la más cercana: ER3772 a 5 m)
-- [3] `ansr:EN261:97.06:A` (Portugal: ANSR (red SINCRO); EN261 PK 97.06 Ambos) 37.88866,-8.20341: no hay ninguna vía EN261 a menos de 600 m (la más cercana: ER261 a 4 m)
 
 ## pk_lejos
 
@@ -125,6 +74,48 @@
 - [2] `dgt:GUID_CVM_166405` (DGT feed; CL-602 PK 102.8 Decreciente) 41.40546,-4.39748: a 2.9 km de donde cae su PK 102.8 en CL-602
 - [2] `dgt:GUID_CVM_166407` (DGT feed; CL-602 PK 105.7 Creciente) 41.40152,-4.43120: a 2.8 km de donde cae su PK 105.7 en CL-602
 - [2] `dgt:GUID_CVM_169183` (DGT feed; A-397 PK 28.02 Decreciente) 36.58200,-5.06722: a 1.8 km de donde cae su PK 28.02 en A-397
+
+## sin_su_carretera
+
+- [3] `sct:41.13621,1.14777` (Cataluña (SCT); N-420A PK 879.314 ) 41.13653,1.14671: no hay ninguna vía N-420A a menos de 600 m (la más cercana: N420R a 8 m)
+- [3] `sct:41.23833,1.68983` (Cataluña (SCT); C-31 PK None ) 41.23833,1.68983: no hay ninguna vía C-31 a menos de 600 m (la más cercana: camí del mas roig a 178 m)
+- [3] `sct:41.82887,2.89836` (Cataluña (SCT); C-65 PK None ) 41.82887,2.89836: no hay ninguna vía C-65 a menos de 600 m (la más cercana: C65Z a 2 m)
+- [3] `sct:41.96779,2.72539` (Cataluña (SCT); N-141A PK 108.811 ) 41.96779,2.72539: no hay ninguna vía N-141A a menos de 600 m (la más cercana: N141E a 4 m)
+- [3] `sct:42.07578,1.86583` (Cataluña (SCT); C-16 PK 94.219 ) 42.07578,1.86583: no hay ninguna vía C-16 a menos de 600 m (la más cercana: C16Z a 5 m)
+- [3] `dgteq:AI-81:0.0:C:cintur` (DGT PDF cámaras; AI-81 PK 0.0 Creciente) 43.55298,-5.89478: no hay ninguna vía AI-81 a menos de 600 m (la más cercana: AS392 a 0 m)
+- [3] `dgteq:CA-3101:0.0:C:cintur` (DGT PDF cámaras; CA-3101 PK 0.0 Creciente) 36.70072,-6.16775: no hay ninguna vía CA-3101 a menos de 600 m (la más cercana: carretera de el barroso a 0 m)
+- [3] `dgteq:N-1:251.3:D:cintur` (DGT PDF cámaras; N-1 PK 251.3 Decreciente) 42.39170,-3.56494: no hay ninguna vía N-1 a menos de 600 m (la más cercana: NI a 3 m)
+- [3] `dgteq:N-1:301.0:C:cintur` (DGT PDF cámaras; N-1 PK 301.0 Creciente) 42.62888,-3.12584: no hay ninguna vía N-1 a menos de 600 m (la más cercana: NI;N232 a 0 m)
+- [3] `dgteq:N-4:556.2:C:cintur` (DGT PDF cámaras; N-4 PK 556.2 Creciente) 37.26840,-5.92750: no hay ninguna vía N-4 a menos de 600 m (la más cercana: avenida 4 de diciembre a 0 m)
+- [3] `dgteq:N-4:643.1:C:cintur` (DGT PDF cámaras; N-4 PK 643.1 Creciente) 36.66106,-6.16335: no hay ninguna vía N-4 a menos de 600 m (la más cercana: A4R a 12 m)
+- [3] `dgteq:N-620:233.0:D:cintur` (DGT PDF cámaras; N-620 PK 233.0 Decreciente) 40.99707,-5.63377: no hay ninguna vía N-620 a menos de 600 m (la más cercana: calle buenos aires a 1 m)
+- [3] `dgteq:SE-30:23.2:C:cintur` (DGT PDF cámaras; SE-30 PK 23.2 Creciente) 37.41367,-5.99711: no hay ninguna vía SE-30 a menos de 600 m (la más cercana: A8083 a 20 m)
+- [3] `dgteq:SE-30:23.2:D:cintur` (DGT PDF cámaras; SE-30 PK 23.2 Decreciente) 37.41367,-5.99711: no hay ninguna vía SE-30 a menos de 600 m (la más cercana: A8083 a 20 m)
+- [3] `dgtpdf:F:N-340A:1049.45:D` (DGT PDF radares; N-340A PK 1049.45 Decreciente) 40.47004,0.44133: no hay ninguna vía N-340A a menos de 600 m (la más cercana: N340 a 2 m)
+- [3] `dgtpdf:F:N-357B:1.219:D` (DGT PDF radares; N-357B PK 1.219 Decreciente) 36.15514,-5.44919: no hay ninguna vía N-357B a menos de 600 m (la más cercana: tertiary a 30 m)
+- [3] `dgtpdf:F:N-357B:1.64:C` (DGT PDF radares; N-357B PK 1.64 Creciente) 36.15344,-5.44881: no hay ninguna vía N-357B a menos de 600 m (la más cercana: urbanización alborán a 12 m)
+- [3] `dgtpdf:T:LZ-67:16.22:D` (DGT PDF radares; LZ-67 PK 21.724 Decreciente) 28.94915,-13.76294: no hay ninguna vía LZ-67 a menos de 600 m (la más cercana: calle valle de fenauso a 23 m)
+- [3] `dgtpdf:T:N-401A:91.62:D` (DGT PDF radares; N-401A PK 93.994 Decreciente) 39.69754,-3.96998: no hay ninguna vía N-401A a menos de 600 m (la más cercana: N401 a 0 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120027` (DGT feed; A-12 PK 93.88 Creciente) 42.44163,-2.54181: no hay ninguna vía A-12 a menos de 600 m (la más cercana: motorway_link a 17 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120039` (DGT feed; A-431 PK 29.66 Creciente) 37.80637,-5.09753: no hay ninguna vía A-431 a menos de 600 m (la más cercana: A431A a 1 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120131` (DGT feed; A-220 PK 1.596 Creciente) 41.46667,-1.36487: no hay ninguna vía A-220 a menos de 600 m (la más cercana: A220A a 1 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120249` (DGT feed; EX-108 PK 90.759 Decreciente) 39.99947,-6.54911: no hay ninguna vía EX-108 a menos de 600 m (la más cercana: EX109 a 5 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120341` (DGT feed; N-357 PK 3.013 Creciente) 36.14450,-5.44100: no hay ninguna vía N-357 a menos de 600 m (la más cercana: primary a 1 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120343` (DGT feed; N-357 PK 3.515 Creciente) 36.14000,-5.44120: no hay ninguna vía N-357 a menos de 600 m (la más cercana: primary a 0 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120345` (DGT feed; N-357 PK 3.91 Creciente) 36.13657,-5.44116: no hay ninguna vía N-357 a menos de 600 m (la más cercana: primary a 6 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120348` (DGT feed; N-357 PK 5.528 Creciente) 36.12599,-5.44202: no hay ninguna vía N-357 a menos de 600 m (la más cercana: primary a 5 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120411` (DGT feed; N-1 PK 271.7 Creciente) 42.49130,-3.36670: no hay ninguna vía N-1 a menos de 600 m (la más cercana: NI a 5 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120506` (DGT feed; N-1 PK 303.8 Creciente) 42.63920,-3.10340: no hay ninguna vía N-1 a menos de 600 m (la más cercana: NI a 0 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120582` (DGT feed; N-344 PK 126.6 Creciente) 38.78386,-0.89125: no hay ninguna vía N-344 a menos de 600 m (la más cercana: N344A a 0 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120622` (DGT feed; A-30 PK 136.028 Decreciente) 38.02354,-1.16474: no hay ninguna vía A-30 a menos de 600 m (la más cercana: A7 a 1 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120662` (DGT feed; A-42 PK 55.7 Decreciente) 39.98639,-3.86466: no hay ninguna vía A-42 a menos de 600 m (la más cercana: AP41 a 265 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120673` (DGT feed; N-1 PK 302.68 Decreciente) 42.63090,-3.11010: no hay ninguna vía N-1 a menos de 600 m (la más cercana: NI a 6 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120675` (DGT feed; N-1 PK 301.0 Creciente) 42.62890,-3.12580: no hay ninguna vía N-1 a menos de 600 m (la más cercana: NI;N232 a 2 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_120687` (DGT feed; A-30 PK 122.896 Creciente) 38.11197,-1.23945: no hay ninguna vía A-30 a menos de 600 m (la más cercana: MU32 a 0 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_163325` (DGT feed; A-70 PK 6.494 Decreciente) 38.41502,-0.44890: no hay ninguna vía A-70 a menos de 600 m (la más cercana: residential a 47 m)
+- [3] `dgt:GUID_CABINACINEMOMETRO_165292` (DGT feed; A-7053 PK 11.1 Creciente) 36.54829,-4.67377: no hay ninguna vía A-7053 a menos de 600 m (la más cercana: camino viejo de coín a 2 m)
+- [3] `ansr:IC20:6.6:E` (Portugal: ANSR (red SINCRO); IC20 PK 6.6 Este-Oeste) 38.64899,-9.22867: no hay ninguna vía IC20 a menos de 600 m (la más cercana: ER3772 a 5 m)
+- [3] `ansr:EN261:97.06:A` (Portugal: ANSR (red SINCRO); EN261 PK 97.06 Ambos) 37.88866,-8.20341: no hay ninguna vía EN261 a menos de 600 m (la más cercana: ER261 a 4 m)
 
 ## tramo_raro
 
@@ -253,6 +244,7 @@
 - `osm:n2334938812` 37.36309,-6.03262 2025-12-12 {'direction': '100', 'highway': 'speed_camera', 'maxspeed': '50', 'note': 'F050 BBS Ache A-8057 PK-0.1 Sentido Sevilla @'}
 - `osm:n2378266977` 41.85213,3.07352 2023-12-18 {'highway': 'speed_camera', 'maxspeed': '100'}
 - `osm:n3202405846` 41.33531,2.09575 2026-03-10 {'direction': '50', 'highway': 'speed_camera', 'maxspeed': '80', 'note': 'FVAR F080 MAIG C-31-Sur Km 195 el Prat DIR Barcelona CL'}
+- `osm:n3901483333` 42.45540,1.94235 2020-09-17 {'enforcement': 'maxspeed', 'highway': 'speed_camera'}
 - `osm:n4587398829` 41.31477,1.18087 2025-10-09 {'direction': '300', 'highway': 'speed_camera', 'maxspeed': '60'}
 - `osm:n4838340298` 42.25140,-8.68574 2025-10-02 {'direction': '20', 'highway': 'speed_camera', 'maxspeed': '100'}
 - `osm:n4958102690` 41.52368,2.16454 2025-09-09 {'highway': 'speed_camera', 'maxspeed': '120'}
@@ -262,6 +254,7 @@
 - `osm:n7541702988` 41.68635,-0.95408 2026-01-31 {'direction': '280', 'highway': 'speed_camera', 'maxspeed': '120'}
 - `osm:n8968186514` 42.04012,-4.55993 2026-01-28 {'description': 'Radar de Tramo: Palencia-Carrión y Villoldo-Palencia (anteriormente ambos sentidos Carrión-Palencia, modificado por DGT)', 'highway': 'speed_camera', 'maxspeed': '90'}
 - `osm:n8974875728` 39.66718,-2.37500 2026-01-07 {'direction': '140', 'highway': 'speed_camera', 'maxspeed': '120', 'note': 'A-3 PK 156.57 SENTIDO CRECIENTE'}
+- `osm:n9071289106` 42.73289,0.19460 2026-10-25 {'highway': 'speed_camera', 'maxspeed': '60'}
 - `osm:n9212434658` 43.01128,-1.63673 2026-02-12 {'direction': '150', 'highway': 'speed_camera', 'maxspeed': '50'}
 - `osm:n10182984432` 43.32288,-2.98118 2026-06-10 {'direction': '290', 'highway': 'speed_camera', 'maxspeed': '30'}
 - `osm:n11080765218` 41.21193,1.69115 2023-08-01 {'highway': 'speed_camera'}
@@ -305,7 +298,10 @@
 - `osm:r7778337` 41.53876,0.45392  {'enforcement': 'maxspeed', 'maxspeed': '120'}
 - `osm:r7778343` 41.62415,1.42033  {'enforcement': 'maxspeed', 'maxspeed': '120'}
 - `osm:r8453561` 41.85213,3.07352  {'enforcement': 'maxspeed', 'maxspeed': '100', 'name': 'Radar fix C-31 (Calonge)'}
+- `osm:r9959079` 42.45540,1.94235  {'enforcement': 'maxspeed', 'maxspeed': '80', 'name': 'Ur|NO->SE'}
+- `osm:r9959080` 42.45540,1.94235  {'enforcement': 'maxspeed', 'maxspeed': '80', 'name': 'Ur|SE->NO'}
 - `osm:r10358149` 40.46815,-3.43084  {'enforcement': 'maxspeed', 'maxspeed': '80'}
+- `osm:r13180336` 42.73289,0.19460  {'enforcement': 'maxspeed', 'maxspeed': '60', 'name': 'Aragnouet - Tunnel Aragnouet Bielsa|N->S'}
 - `osm:r15824408` 36.54663,-4.66933  {'enforcement': 'maxspeed', 'maxspeed': '50'}
 - `osm:r15896698` 38.02615,-3.77256  {'enforcement': 'maxspeed', 'maxspeed': '90'}
 - `osm:r18375567` 43.25587,-4.06522  {'enforcement': 'traffic_signals', 'name': 'Control semafórico del túnel'}
