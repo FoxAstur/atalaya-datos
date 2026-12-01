@@ -1,8 +1,10 @@
 name: Red viaria compacta (app 3)
 
-# La red de carreteras de España y Portugal (OpenStreetMap, Geofabrik) en teselas pequeñas para la app: con
-# ella sabe por qué vía vas y su límite. Se publica como versión "red" (no en el historial de git, que crecería
-# decenas de MB cada vez). La red cambia poco: una vez al mes basta.
+# La red de carreteras de Europa (OpenStreetMap, Geofabrik) en teselas pequeñas para la app: con ella sabe por
+# qué vía vas y su límite. Cada zona de Geofabrik se hace en su propio trabajo (en paralelo); al final se juntan y
+# se reparten por países: red-XX.zip + paises.json (la app baja solo los países por los que viajas) y, como
+# siempre, red.zip + indice.json con España y Portugal. Se publica como versión "red" (no en el historial de git).
+# La red cambia poco: una vez al mes basta.
 on:
   schedule:
     - cron: "23 2 9 * *"    # el día 9 de cada mes
@@ -16,9 +18,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  red:
+  zonas:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    outputs:
+      zonas: ${{ steps.z.outputs.zonas }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: z
+        run: |
+          curl -sSfL --retry 5 --connect-timeout 30 -o indice-geofabrik.json https://download.geofabrik.de/index-v1-nogeom.json
+          python3 red_zonas.py indice-geofabrik.json >> "$GITHUB_OUTPUT"
+
+  zona:
+    needs: zonas
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        z: ${{ fromJSON(needs.zonas.outputs.zonas) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,28 +49,57 @@ jobs:
           mkdir -p red/tmp
           echo '{"attributes":{"id":false},"linear_tags":true,"area_tags":false,"format_options":{"print_record_separator":false},"include_tags":["highway","ref","oneway","junction","maxspeed","maxspeed:forward","maxspeed:backward","maxspeed:type","source:maxspeed","zone:maxspeed","lanes","tunnel","access","motor_vehicle","motorcar","bus","psv","taxi"]}' > red/export.json
           FILTRO="w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,road"
-          for zona in europe/spain europe/portugal africa/canary-islands; do
-            f=red/tmp/$(basename $zona).osm.pbf
-            # con varias conexiones (aria2): con una sola, Geofabrik a veces va tan lento que no acaba a tiempo
-            aria2c -q -x 8 -s 8 -k 20M --max-tries=5 --lowest-speed-limit=100K -d "$(dirname "$f")" -o "$(basename "$f")" \
-              "https://download.geofabrik.de/${zona}-latest.osm.pbf" || \
-              curl -sSL --retry 3 --connect-timeout 30 --max-time 2400 -o "$f" "https://download.geofabrik.de/${zona}-latest.osm.pbf"
-            osmium tags-filter "$f" "$FILTRO" -o red/tmp/filtrado.osm.pbf --overwrite
-            osmium export red/tmp/filtrado.osm.pbf -f geojsonseq --geometry-types=linestring -c red/export.json -o red/tmp/parte.geojsonseq --overwrite
-            mv red/tmp/parte.geojsonseq red/$(basename $zona).geojsonseq
-            rm -f "$f" red/tmp/filtrado.osm.pbf
-          done
-          wc -l red/*.geojsonseq
-          test "$(wc -l < red/spain.geojsonseq)" -gt 1000000
+          f=red/tmp/zona.osm.pbf
+          # con varias conexiones (aria2): con una sola, Geofabrik a veces va tan lento que no acaba a tiempo
+          aria2c -q -x 4 -s 4 -k 20M --max-tries=5 --lowest-speed-limit=100K -d red/tmp -o zona.osm.pbf "${{ matrix.z.url }}" || \
+            curl -sSL --retry 3 --connect-timeout 30 --max-time 3600 -o "$f" "${{ matrix.z.url }}"
+          osmium tags-filter "$f" "$FILTRO" -o red/tmp/filtrado.osm.pbf --overwrite
+          rm -f "$f"
+          osmium export red/tmp/filtrado.osm.pbf -f geojsonseq --geometry-types=linestring -c red/export.json -o red/zona.geojsonseq --overwrite
+          rm -f red/tmp/filtrado.osm.pbf
+          wc -l red/zona.geojsonseq
+          test "$(wc -l < red/zona.geojsonseq)" -gt 100
       - name: Teselas
         run: |
-          python red_compacta.py salida/red ES=red/spain.geojsonseq PT=red/portugal.geojsonseq ES=red/canary-islands.geojsonseq
-          cd salida/red && zip -q -0 ../red.zip *.bin indice.json && cd .. && ls -la red.zip
-          cp red/indice.json indice.json
+          python red_compacta.py "salida/${{ matrix.z.id }}" "${{ matrix.z.pais }}=red/zona.geojsonseq"
+          rm -f "salida/${{ matrix.z.id }}/indice.json"
+          echo "${{ matrix.z.pais }}" > "salida/${{ matrix.z.id }}/pais"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: red-${{ matrix.z.id }}
+          path: salida/${{ matrix.z.id }}
+          retention-days: 2
+          compression-level: 0
+
+  unir:
+    needs: zona
+    # aunque falle alguna zona: se publica lo demás (si faltan España o Portugal, no)
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: red-*
+          path: zonas
+      - name: Juntar y repartir por países
+        run: |
+          ls zonas | wc -l
+          test -d zonas/red-spain && test -d zonas/red-portugal
+          python red_unir.py zonas salida
+          ls -la salida/*.zip salida/*.json
       - name: Publicar
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view red >/dev/null 2>&1 || gh release create red --title "Red viaria compacta" \
-            --notes "Red de carreteras de España y Portugal para la app (datos © colaboradores de OpenStreetMap, ODbL). Se regenera cada mes."
+            --notes "Red de carreteras de Europa para la app, por países (datos © colaboradores de OpenStreetMap, ODbL). Se regenera cada mes."
+          # primero los países y lo de siempre; paises.json al final (así nunca apunta a un zip que aún no está)
+          gh release upload red salida/red-*.zip --clobber
           gh release upload red salida/red.zip salida/indice.json --clobber
+          gh release upload red salida/paises.json --clobber
+          gh release edit red --notes "Red de carreteras de Europa para la app, por países (datos © colaboradores de OpenStreetMap, ODbL). Se regenera cada mes."

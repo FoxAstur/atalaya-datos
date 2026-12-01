@@ -40,7 +40,42 @@ ZONAS = {
     "ES:urban": 50, "ES:rural": 90, "ES:motorway": 120, "ES:trunk": 120, "ES:zone30": 30, "ES:zone20": 20,
     "ES:living_street": 20, "ES:zone10": 10,
     "PT:urban": 50, "PT:rural": 90, "PT:motorway": 120, "PT:trunk": 100,
+    # Reino Unido: en millas (30, 60 y 70 mph)
+    "GB:nsl_single": 97, "GB:nsl_dual": 113, "GB:motorway": 113, "GB:nsl_restricted": 48, "GB:urban": 48,
+    "BE-VLG:rural": 70, "BE-WAL:rural": 90, "BE-BRU:rural": 70, "BE-VLG:urban": 50, "BE-WAL:urban": 50, "BE-BRU:urban": 30,
+    "DE:motorway": 0, "AT:motorway": 130, "CH:motorway": 120, "NL:motorway": 100, "FR:motorway": 130, "IT:motorway": 130,
+    "PL:motorway": 140, "PL:expressway": 120, "CZ:motorway": 130, "SK:motorway": 130, "HU:motorway": 130, "SI:motorway": 130,
+    "HR:motorway": 130, "DK:motorway": 130, "SE:motorway": 110, "NO:motorway": 110, "FI:motorway": 120, "IE:motorway": 120,
+    "RO:motorway": 130, "BG:motorway": 140, "GR:motorway": 130, "RS:motorway": 130, "LT:motorway": 130, "LV:motorway": 110,
+    "EE:motorway": 110, "LU:motorway": 130, "BE:motorway": 120, "IE:national": 100, "IE:regional": 80, "IE:local": 80,
 }
+# lo genérico de cada país (turismo): ciudad, fuera de poblado y autopista (0 = sin límite general o no se sabe)
+GENERICO = {
+    "ES": (50, 90, 120), "PT": (50, 90, 120), "AD": (50, 90, 0), "FR": (50, 80, 130), "IT": (50, 90, 130), "DE": (50, 100, 0),
+    "CH": (50, 80, 120), "LI": (50, 80, 0), "AT": (50, 100, 130), "BE": (50, 70, 120), "NL": (50, 80, 100), "LU": (50, 90, 130),
+    "MC": (50, 50, 0), "SI": (50, 90, 130), "HR": (50, 90, 130), "CZ": (50, 90, 130), "SK": (50, 90, 130), "HU": (50, 90, 130),
+    "PL": (50, 90, 140), "RO": (50, 90, 130), "RS": (50, 80, 130), "BG": (50, 90, 140), "GR": (50, 90, 130), "AL": (40, 80, 110),
+    "BA": (50, 80, 130), "ME": (50, 80, 130), "MK": (50, 80, 130), "XK": (50, 80, 130), "GB": (48, 97, 113), "IE": (50, 80, 120),
+    "DK": (50, 80, 130), "SE": (50, 70, 110), "NO": (50, 80, 110), "FI": (50, 80, 120), "EE": (50, 90, 110), "LV": (50, 90, 110),
+    "LT": (50, 90, 130), "IS": (50, 90, 0), "CY": (50, 80, 100), "MT": (50, 80, 0), "SM": (50, 70, 0), "VA": (30, 30, 0),
+}
+
+
+def zona_generica(v):
+    """«FR:urban», «DE:rural», «IT:motorway», «XX:zone30»… → km/h con lo genérico de su país (0 si no se sabe)."""
+    if ":" not in v:
+        return 0
+    pais, tipo = v.split(":", 1)
+    pais = pais.split("-")[0].upper()
+    tipo = tipo.lower()
+    if tipo.startswith("zone") and tipo[4:].isdigit():
+        return int(tipo[4:])
+    if tipo in ("living_street", "walk"):
+        return 20
+    g = GENERICO.get(pais)
+    if not g:
+        return 0
+    return {"urban": g[0], "rural": g[1], "motorway": g[2]}.get(tipo, 0)
 
 
 def solo_bus(p):
@@ -55,7 +90,10 @@ def a_kmh(v):
         return 0, 0
     v = v.strip().split(";")[0].strip()
     if v in ZONAS:
-        return ZONAS[v], 2
+        return (ZONAS[v], 2) if ZONAS[v] else (0, 0)
+    if ":" in v:
+        z = zona_generica(v)
+        return (z, 2) if z else (0, 0)
     try:
         if v.endswith("mph"):
             return round(float(v[:-3]) * 1.609), 1
@@ -84,12 +122,12 @@ def limites(p):
 def generico(pais, clase, unico, carriles):
     """Límite genérico (sin señal) para un turismo, solo donde la ley no deja dudas; 0 si no se sabe."""
     if clase == "motorway":
-        return 120
+        return GENERICO.get(pais, (0, 0, 0))[2]
     if clase == "living_street":
         return 20
     if clase == "residential":
-        if pais == "PT":
-            return 50
+        if pais not in ("ES",):
+            return 50 if pais in ("PT", "IT", "FR", "AT", "BE", "NL", "LU", "PL", "CZ", "SK", "HU", "SI", "HR", "RO", "DK", "IE") else 0
         # España (RGC art. 50): 50 con dos o más carriles por sentido; 30 con uno
         por_sentido = carriles if unico else carriles // 2
         return 50 if por_sentido >= 2 else 30
@@ -146,6 +184,71 @@ def dp(pts, fijos, tol):
             pila.append((a, ip))
             pila.append((ip, b))
     return [p for p, k in zip(pts, keep) if k]
+
+
+def codificar(fi, co, vias):
+    """Una tesela en ATR1 (sin comprimir); vias = [(flags, v1, v2, origen, ref, [(lat, lon) en 1e-5 grados])]."""
+    out = bytearray(b"ATR1")
+    refs = sorted({v[4] for v in vias if v[4]})
+    pos = {r: i + 1 for i, r in enumerate(refs)}
+    varint(len(refs), out)
+    for r in refs:
+        b = r.encode("utf-8")
+        varint(len(b), out)
+        out += b
+    varint(len(vias), out)
+    oy, ox = round(fi * TAM * 1e5), round(co * TAM * 1e5)
+    for flags, v1, v2, origen, ref, pts in vias:
+        varint(flags, out)
+        varint(v1, out)
+        varint(v2, out)
+        varint(origen, out)
+        varint(pos.get(ref, 0), out)
+        varint(len(pts), out)
+        py, px = oy, ox
+        for y, x in pts:
+            varint(zz(y - py), out)
+            varint(zz(x - px), out)
+            py, px = y, x
+    return out
+
+
+def decodificar(fi, co, datos):
+    """Lo contrario de codificar (datos sin comprimir)."""
+    assert datos[:4] == b"ATR1"
+    i = 4
+
+    def leer():
+        nonlocal i
+        n = s = 0
+        while True:
+            b = datos[i]
+            i += 1
+            n |= (b & 0x7F) << s
+            if b < 0x80:
+                return n
+            s += 7
+
+    def unzz(n):
+        return (n >> 1) ^ -(n & 1)
+
+    refs = []
+    for _ in range(leer()):
+        n = leer()
+        refs.append(bytes(datos[i:i + n]).decode("utf-8"))
+        i += n
+    vias = []
+    oy, ox = round(fi * TAM * 1e5), round(co * TAM * 1e5)
+    for _ in range(leer()):
+        flags, v1, v2, origen, r = leer(), leer(), leer(), leer(), leer()
+        pts = []
+        py, px = oy, ox
+        for _ in range(leer()):
+            py += unzz(leer())
+            px += unzz(leer())
+            pts.append((py, px))
+        vias.append((flags, v1, v2, origen, refs[r - 1] if r else "", pts))
+    return vias
 
 
 def main():
@@ -233,28 +336,7 @@ def main():
     indice = {}
     total = 0
     for (fi, co), vias in sorted(teselas.items()):
-        out = bytearray(b"ATR1")
-        refs = sorted({v[4] for v in vias if v[4]})
-        pos = {r: i + 1 for i, r in enumerate(refs)}
-        varint(len(refs), out)
-        for r in refs:
-            b = r.encode("utf-8")
-            varint(len(b), out)
-            out += b
-        varint(len(vias), out)
-        oy, ox = round(fi * TAM * 1e5), round(co * TAM * 1e5)
-        for flags, v1, v2, origen, ref, pts in vias:
-            varint(flags, out)
-            varint(v1, out)
-            varint(v2, out)
-            varint(origen, out)
-            varint(pos.get(ref, 0), out)
-            varint(len(pts), out)
-            py, px = oy, ox
-            for y, x in pts:
-                varint(zz(y - py), out)
-                varint(zz(x - px), out)
-                py, px = y, x
+        out = codificar(fi, co, vias)
         nombre = f"{fi}_{co}.bin"
         datos = gzip.compress(bytes(out), 9, mtime=0)
         with open(os.path.join(salida, nombre), "wb") as g:
