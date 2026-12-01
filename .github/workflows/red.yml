@@ -35,7 +35,7 @@ jobs:
     timeout-minutes: 150
     strategy:
       fail-fast: false
-      max-parallel: 12
+      max-parallel: 6
       matrix:
         z: ${{ fromJSON(needs.zonas.outputs.zonas) }}
     steps:
@@ -50,9 +50,13 @@ jobs:
           echo '{"attributes":{"id":false},"linear_tags":true,"area_tags":false,"format_options":{"print_record_separator":false},"include_tags":["highway","ref","oneway","junction","maxspeed","maxspeed:forward","maxspeed:backward","maxspeed:type","source:maxspeed","zone:maxspeed","lanes","tunnel","access","motor_vehicle","motorcar","bus","psv","taxi"]}' > red/export.json
           FILTRO="w/highway=motorway,motorway_link,trunk,trunk_link,primary,primary_link,secondary,secondary_link,tertiary,tertiary_link,unclassified,residential,living_street,road"
           f=red/tmp/zona.osm.pbf
-          # con varias conexiones (aria2): con una sola, Geofabrik a veces va tan lento que no acaba a tiempo
-          aria2c -q -x 4 -s 4 -k 20M --max-tries=5 --lowest-speed-limit=100K -d red/tmp -o zona.osm.pbf "${{ matrix.z.url }}" || \
-            curl -sSL --retry 3 --connect-timeout 30 --max-time 3600 -o "$f" "${{ matrix.z.url }}"
+          # Geofabrik rechaza conexiones si le llegan muchas a la vez: sin prisa, con esperas al azar y reintentos
+          sleep $((RANDOM % 90))
+          bajar() { for i in 1 2 3 4 5 6 7 8; do rm -f "$f" "$f.aria2"
+            aria2c -q -x 2 -s 2 -k 20M --max-tries=3 --retry-wait=20 --lowest-speed-limit=100K -d red/tmp -o zona.osm.pbf "$1" && return 0
+            curl -sSfL --retry 3 --retry-delay 20 --connect-timeout 30 --max-time 3600 -o "$f" "$1" && return 0
+            echo "reintento $i"; sleep $((60 + RANDOM % 120)); done; return 1; }
+          bajar "${{ matrix.z.url }}"
           osmium tags-filter "$f" "$FILTRO" -o red/tmp/filtrado.osm.pbf --overwrite
           rm -f "$f"
           osmium export red/tmp/filtrado.osm.pbf -f geojsonseq --geometry-types=linestring -c red/export.json -o red/zona.geojsonseq --overwrite
@@ -72,7 +76,7 @@ jobs:
           compression-level: 0
 
   unir:
-    needs: zona
+    needs: [zonas, zona]
     # aunque falle alguna zona: se publica lo demás (si faltan España o Portugal, no)
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
@@ -87,10 +91,35 @@ jobs:
           pattern: red-*
           path: zonas
       - name: Juntar y repartir por países
+        env:
+          ZONAS: ${{ needs.zonas.outputs.zonas }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           ls zonas | wc -l
           test -d zonas/red-spain && test -d zonas/red-portugal
+          # un país al que le falta alguna zona (falló su trabajo) no se publica a medias: se queda el del mes pasado
+          python3 - <<'EOF' > incompletos.txt
+          import json, os, shutil
+          zonas = json.loads(os.environ["ZONAS"])
+          falta = {z["pais"] for z in zonas if not os.path.isdir(f"zonas/red-{z['id']}")}
+          for z in zonas:
+              if z["pais"] in falta and os.path.isdir(f"zonas/red-{z['id']}"):
+                  shutil.rmtree(f"zonas/red-{z['id']}")
+          print(" ".join(sorted(falta)))
+          EOF
+          echo "incompletos: $(cat incompletos.txt)"
           python red_unir.py zonas salida
+          gh release download red -p paises.json -O viejo.json 2>/dev/null || echo '{"paises":{}}' > viejo.json
+          python3 - <<'EOF'
+          import json
+          falta = open("incompletos.txt").read().split()
+          viejo = json.load(open("viejo.json")).get("paises", {})
+          nuevo = json.load(open("salida/paises.json"))
+          for p in falta:
+              if p in viejo:
+                  nuevo["paises"][p] = viejo[p]
+          json.dump(nuevo, open("salida/paises.json", "w"), separators=(",", ":"), sort_keys=True)
+          EOF
           ls -la salida/*.zip salida/*.json
       - name: Publicar
         env:

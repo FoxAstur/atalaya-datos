@@ -55,7 +55,7 @@ jobs:
     timeout-minutes: 330
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 5
       matrix:
         m: ${{ fromJSON(needs.lista.outputs.mapas) }}
     steps:
@@ -75,10 +75,14 @@ jobs:
       - name: Datos de OpenStreetMap (Geofabrik)
         run: |
           sudo apt-get -qq update && sudo apt-get -qq install -y aria2 >/dev/null
-          for i in 1 2 3 4; do rm -f "$T/pais.osm.pbf"
-            aria2c -q -x 4 -s 4 -k 20M --max-tries=3 --lowest-speed-limit=100K -d "$T" -o pais.osm.pbf "${{ matrix.m.url }}" && break
-            echo "reintento $i"; sleep 60; done
-          curl -sSfL --retry 5 -o "$T/contorno.poly" "${{ matrix.m.poly }}"
+          # Geofabrik rechaza conexiones si le llegan muchas a la vez: sin prisa, con esperas al azar y reintentos
+          sleep $((RANDOM % 90))
+          ok=0
+          for i in 1 2 3 4 5 6 7 8; do rm -f "$T/pais.osm.pbf" "$T/pais.osm.pbf.aria2"
+            aria2c -q -x 2 -s 2 -k 20M --max-tries=3 --retry-wait=20 --lowest-speed-limit=100K -d "$T" -o pais.osm.pbf "${{ matrix.m.url }}" && { ok=1; break; }
+            echo "reintento $i"; sleep $((60 + RANDOM % 120)); done
+          test $ok = 1
+          curl -sSfL --retry 8 --retry-delay 30 --retry-all-errors -o "$T/contorno.poly" "${{ matrix.m.poly }}"
           ls -la "$T"
       - name: Teselas (Planetiler)
         run: |
