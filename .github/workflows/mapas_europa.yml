@@ -129,16 +129,30 @@ jobs:
           merge-multiple: true
       - name: Lista de mapas
         run: |
-          ls fichas || exit 0
-          python3 - <<'EOF'
+          mkdir -p fichas
+          # el contorno de España (con Canarias y Andorra), para que la app no use el mapa de España en Portugal o Francia
+          for u in europe/spain africa/canary-islands europe/andorra; do
+            curl -sSfL --retry 8 --retry-delay 30 --retry-all-errors -o "fichas/$(basename $u).poly" "https://download.geofabrik.de/$u.poly" || true
+          done
+          PYTHONPATH=. python3 - <<'EOF'
           import json, glob, os
+          from mapas_ficha import leer_poly, simplificar
           ruta = "datos/mapas_europa.json"
           viejo = json.load(open(ruta)) if os.path.exists(ruta) else {"version": 1, "mapas": []}
           mapas = {m["pais"]: m for m in viejo.get("mapas", [])}
           for f in glob.glob("fichas/ficha-*.json"):
               m = json.load(open(f))
               mapas[m["pais"]] = m      # los que fallaron este mes se quedan con el anterior
-          json.dump({"version": 1, "atribucion": "© colaboradores de OpenStreetMap",
+          espana = []
+          for f in ("spain", "canary-islands", "andorra"):
+              if os.path.exists(f"fichas/{f}.poly"):
+                  for a in leer_poly(f"fichas/{f}.poly"):
+                      s = simplificar(a, 0.005)
+                      if len(s) >= 4:
+                          espana.append([[round(x, 4), round(y, 4)] for x, y in s])
+          if len(espana) < 2:
+              espana = viejo.get("contorno_espana", [])
+          json.dump({"version": 1, "atribucion": "© colaboradores de OpenStreetMap", "contorno_espana": espana,
                      "mapas": sorted(mapas.values(), key=lambda m: m["pais"])},
                     open(ruta, "w"), separators=(",", ":"), ensure_ascii=False)
           print(len(mapas), "mapas")
