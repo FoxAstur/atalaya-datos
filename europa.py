@@ -4,7 +4,7 @@ Radares y cámaras de otros países de Europa (OpenStreetMap), para viajar fuera
 
 Escribe datos/europa.json con el mismo formato de puntos que radares.json. Los identificadores llevan el país
 ("eu:FR:n123"): la app lo usa para aplicar la ley de cada país (en Francia solo zonas de control, sin decir dónde
-está el radar). Alemania y Suiza no se incluyen: allí no se permite usar avisadores mientras conduces.
+está el radar). Alemania, Suiza y los países donde la ley no está clara no se incluyen (ver PAISES).
 
 Datos © colaboradores de OpenStreetMap (ODbL).
 """
@@ -14,7 +14,13 @@ import time
 
 import recolector as R
 
-PAISES = ["FR", "IT", "BE", "NL", "LU", "AT", "AD", "MC"]
+# Solo donde la ley deja avisar con una lista de sitios (como el «POI» de un navegador); la app aplica además la ley
+# de cada país (Francia: solo zonas). Fuera: Alemania, Suiza y Liechtenstein (no se permite) y donde no está claro
+# (Grecia, Chipre, Malta, Turquía, Bulgaria, Bosnia, Montenegro, Macedonia del Norte, Kosovo). Fuentes: ADAC (5/2025,
+# revisada 7/2026), richtungirgendwo.de y GIGA (2/2026). Ver Paises.kt en la app.
+PAISES = ["FR", "IT", "BE", "NL", "LU", "AT", "AD", "MC", "SM", "VA",
+          "SI", "HR", "CZ", "SK", "HU", "PL", "RO", "RS", "AL",
+          "GB", "IE", "DK", "SE", "NO", "FI", "IS", "EE", "LV", "LT"]
 SALIDA = "datos/europa.json"
 
 
