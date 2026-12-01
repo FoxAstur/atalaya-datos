@@ -11,6 +11,7 @@ Datos © colaboradores de OpenStreetMap (ODbL).
 import json
 import sys
 import time
+import urllib.parse
 
 import recolector as R
 
@@ -39,8 +40,30 @@ out geom;
 """
 
 
+# los servidores de Overpass (el principal a veces va saturado o se cae): varios, una vez cada uno por vuelta
+SERVIDORES = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+              "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
+INICIO = time.time()
+# el trabajo tiene un límite: a partir de aquí no se pregunta más (se guarda lo hecho y lo de antes del resto)
+LIMITE_S = 230 * 60
+
+
+def overpass(q: str) -> dict:
+    ultimo = None
+    for vuelta in range(2):
+        for s in SERVIDORES:
+            if time.time() - INICIO > LIMITE_S:
+                raise RuntimeError("sin tiempo")
+            try:
+                return json.loads(R.http(s, data=urllib.parse.urlencode({"data": q}).encode(), timeout=300, intentos=1))
+            except Exception as e:  # noqa: BLE001
+                ultimo = e
+                time.sleep(20)
+    raise RuntimeError(f"Overpass: {ultimo}")
+
+
 def puntos_de(pais: str) -> list[dict]:
-    d = R.overpass(consulta(pais))
+    d = overpass(consulta(pais))
     salida = {}
     for e in d.get("elements", []):
         tags = e.get("tags") or {}

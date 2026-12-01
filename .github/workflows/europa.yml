@@ -1,6 +1,6 @@
 name: Radares de Europa (viajes)
 
-# Radares y cámaras de Francia, Italia, Bélgica, Países Bajos, Luxemburgo, Austria, Andorra y Mónaco
+# Radares y cámaras del resto de Europa (donde la ley permite avisar; ver europa.py)
 # (OpenStreetMap) para los viajes fuera de España. Cambian poco: una vez por semana.
 on:
   schedule:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   europa:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 260
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
