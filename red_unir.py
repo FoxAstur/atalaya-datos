@@ -43,6 +43,16 @@ def unir_puntos(a, b):
     """Dos simplificaciones de la misma vía (mismos extremos): la de b con los vértices que solo tiene a."""
     if a == b:
         return a
+    # una vía cerrada (rotonda: empieza y acaba en el mismo punto) o con puntos repetidos: sin mezclar, la más detallada
+    if len(set(a)) != len(a) or len(set(b)) != len(b):
+        return a if len(a) > len(b) else b
+    try:
+        return _unir(a, b)
+    except Exception:  # noqa: BLE001
+        return a if len(a) > len(b) else b
+
+
+def _unir(a, b):
     en_b = set(b)
     r = list(b)
     pos = {q: i for i, q in enumerate(r)}
@@ -55,7 +65,7 @@ def unir_puntos(a, b):
         fin = len(r) - 1
         for q2 in a[ia + 1:]:
             if q2 in en_b:
-                fin = max(ancla + 1, pos[q2])
+                fin = min(len(r) - 1, max(ancla + 1, pos[q2]))
                 break
         mejor, ins = None, ancla + 1
         for j in range(ancla, fin):
@@ -72,21 +82,26 @@ def juntar(listas):
     """Las vías de una tesela venidas de varias zonas, sin repetir."""
     if len(listas) == 1:
         return listas[0]
-    por_clave = {}
+    por_clave = {}   # clave → (índice de la lista de la que vino, vía)
     orden = []
-    for vias in listas:
+    for li, vias in enumerate(listas):
         for v in vias:
             flags, v1, v2, origen, ref, pts = v
             clave = (flags & 15, pts[0], pts[-1], ref)
             ya = por_clave.get(clave)
+            if ya is not None and ya[0] == li:
+                # dos vías distintas de la misma zona con los mismos extremos (p. ej. dos calles entre los mismos cruces)
+                clave = clave + (len(orden),)
+                ya = None
             if ya is None:
-                por_clave[clave] = v
+                por_clave[clave] = (li, v)
                 orden.append(clave)
-            elif ya[5] != pts:
-                # la misma vía: los vértices de las dos; el límite con señal manda sobre el genérico
-                mejor = ya if (ya[3] or 9) <= (origen or 9) else v
-                por_clave[clave] = (mejor[0], mejor[1], mejor[2], mejor[3], mejor[4], unir_puntos(v[5], ya[5]))
-    return [por_clave[c] for c in orden]
+            elif ya[1][5] != pts:
+                # la misma vía en dos zonas: los vértices de las dos; el límite con señal manda sobre el genérico
+                w = ya[1]
+                mejor = w if (w[3] or 9) <= (origen or 9) else v
+                por_clave[clave] = (ya[0], (mejor[0], mejor[1], mejor[2], mejor[3], mejor[4], unir_puntos(pts, w[5])))
+    return [por_clave[c][1] for c in orden]
 
 
 def main():

@@ -1,0 +1,83 @@
+name: Red viaria (juntar y publicar)
+
+# Lo último de «Red viaria compacta» por separado: junta las zonas que ya hizo una ejecución (sus artefactos duran
+# 2 días) y publica. Sirve para volver a publicar sin bajar otra vez toda Europa (p. ej. tras reintentar las zonas
+# que fallaron, o con una corrección en red_unir.py).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Número de la ejecución de «Red viaria compacta» de la que tomar las zonas"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: red-compacta-unir
+  cancel-in-progress: false
+
+jobs:
+  unir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: red-*
+          path: zonas
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Las zonas que tocaban
+        id: z
+        run: |
+          curl -sSfL --retry 8 --retry-delay 30 --retry-all-errors -o indice-geofabrik.json https://download.geofabrik.de/index-v1-nogeom.json
+          python3 red_zonas.py indice-geofabrik.json > zonas.txt
+          echo "zonas=$(sed 's/^zonas=//' zonas.txt)" >> "$GITHUB_OUTPUT"
+      - name: Juntar y repartir por países
+        env:
+          ZONAS: ${{ steps.z.outputs.zonas }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls zonas | wc -l
+          test -d zonas/red-spain && test -d zonas/red-portugal
+          # un país al que le falta alguna zona (falló su trabajo) no se publica a medias: se queda el del mes pasado
+          python3 - <<'EOF' > incompletos.txt
+          import json, os, shutil
+          zonas = json.loads(os.environ["ZONAS"])
+          falta = {z["pais"] for z in zonas if not os.path.isdir(f"zonas/red-{z['id']}")}
+          for z in zonas:
+              if z["pais"] in falta and os.path.isdir(f"zonas/red-{z['id']}"):
+                  shutil.rmtree(f"zonas/red-{z['id']}")
+          print(" ".join(sorted(falta)))
+          EOF
+          echo "incompletos: $(cat incompletos.txt)"
+          python red_unir.py zonas salida
+          gh release download red -p paises.json -O viejo.json 2>/dev/null || echo '{"paises":{}}' > viejo.json
+          python3 - <<'EOF'
+          import json
+          falta = open("incompletos.txt").read().split()
+          viejo = json.load(open("viejo.json")).get("paises", {})
+          nuevo = json.load(open("salida/paises.json"))
+          for p in falta:
+              if p in viejo:
+                  nuevo["paises"][p] = viejo[p]
+          json.dump(nuevo, open("salida/paises.json", "w"), separators=(",", ":"), sort_keys=True)
+          EOF
+          ls -la salida/*.zip salida/*.json
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view red >/dev/null 2>&1 || gh release create red --title "Red viaria compacta" \
+            --notes "Red de carreteras de Europa para la app, por países (datos © colaboradores de OpenStreetMap, ODbL). Se regenera cada mes."
+          # primero los países y lo de siempre; paises.json al final (así nunca apunta a un zip que aún no está)
+          gh release upload red salida/red-*.zip --clobber
+          gh release upload red salida/red.zip salida/indice.json --clobber
+          gh release upload red salida/paises.json --clobber
+          gh release edit red --notes "Red de carreteras de Europa para la app, por países (datos © colaboradores de OpenStreetMap, ODbL). Se regenera cada mes."
