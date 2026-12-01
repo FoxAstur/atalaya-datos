@@ -1,0 +1,146 @@
+name: Mapas sin conexión de Europa
+
+# El mapa de Atalaya para usar sin conexión fuera de España: uno por país (Francia, Italia, Portugal…), hecho con
+# Planetiler desde OpenStreetMap (esquema OpenMapTiles, el del estilo de la app). Cada país es un PMTiles; los que
+# pasan de lo que admite GitHub en un recurso (2 GiB) van en partes que la app junta al bajarlas. Se publica en la
+# versión «mapas-europa» y la lista con lo que cubre cada uno en datos/mapas_europa.json. La app solo baja los que
+# le pidas. Una vez al mes (los mapas de fuera cambian poco para lo que hace falta conduciendo).
+on:
+  workflow_dispatch:
+    inputs:
+      paises:
+        description: "Solo estos países (códigos separados por comas, p. ej. FR,IT); vacío = todos"
+        required: false
+        default: ""
+  schedule:
+    - cron: "41 3 12 * *"   # el día 12 de cada mes
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mapas-europa
+  cancel-in-progress: false
+
+jobs:
+  lista:
+    runs-on: ubuntu-latest
+    outputs:
+      mapas: ${{ steps.l.outputs.mapas }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        env:
+          SOLO: ${{ github.event.inputs.paises }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl -sSfL --retry 5 --connect-timeout 30 -o indice-geofabrik.json https://download.geofabrik.de/index-v1-nogeom.json
+          python3 red_zonas.py indice-geofabrik.json --paises > lista.txt
+          if [ -n "$SOLO" ]; then
+            python3 - "$SOLO" <<'EOF' > lista2.txt
+          import json, sys
+          solo = {p.strip().upper() for p in sys.argv[1].split(",") if p.strip()}
+          l = json.loads(open("lista.txt").read().split("=", 1)[1])
+          print("mapas=" + json.dumps([m for m in l if m["pais"] in solo], separators=(",", ":")))
+          EOF
+            mv lista2.txt lista.txt
+          fi
+          cat lista.txt >> "$GITHUB_OUTPUT"
+          gh release view mapas-europa >/dev/null 2>&1 || gh release create mapas-europa --title "Mapas de Atalaya: Europa" \
+            --notes "Mapas por países para usar Atalaya sin conexión fuera de España. Datos © colaboradores de OpenStreetMap (ODbL)."
+
+  mapa:
+    needs: lista
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        m: ${{ fromJSON(needs.lista.outputs.mapas) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Hacer sitio
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost || true
+          # lo de trabajo, en el disco más grande (el temporal /mnt suele tener más sitio)
+          libre_raiz=$(df --output=avail -B1 / | tail -1); libre_mnt=$(df --output=avail -B1 /mnt 2>/dev/null | tail -1 || echo 0)
+          if [ "${libre_mnt:-0}" -gt "$libre_raiz" ]; then sudo mkdir -p /mnt/t && sudo chown "$USER" /mnt/t && echo "T=/mnt/t" >> "$GITHUB_ENV"
+          else mkdir -p "$PWD/t" && echo "T=$PWD/t" >> "$GITHUB_ENV"; fi
+          df -h / /mnt || true
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Datos de OpenStreetMap (Geofabrik)
+        run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y aria2 >/dev/null
+          for i in 1 2 3 4; do rm -f "$T/pais.osm.pbf"
+            aria2c -q -x 4 -s 4 -k 20M --max-tries=3 --lowest-speed-limit=100K -d "$T" -o pais.osm.pbf "${{ matrix.m.url }}" && break
+            echo "reintento $i"; sleep 60; done
+          curl -sSfL --retry 5 -o "$T/contorno.poly" "${{ matrix.m.poly }}"
+          ls -la "$T"
+      - name: Teselas (Planetiler)
+        run: |
+          set -o pipefail
+          curl -sSfL -o "$T/planetiler.jar" https://github.com/onthegomap/planetiler/releases/latest/download/planetiler.jar
+          java -Xmx10g -jar "$T/planetiler.jar" --osm-path="$T/pais.osm.pbf" --output="$T/mapa.pmtiles" \
+            --download --download-dir="$T/fuentes" --tmpdir="$T/trabajo" --force \
+            --languages=es,en --nodemap-type=sparsearray --storage=mmap 2>&1 | tail -30
+          rm -rf "$T/trabajo" "$T/pais.osm.pbf"
+          test "$(head -c 7 "$T/mapa.pmtiles")" = "PMTiles"
+          test "$(stat -c %s "$T/mapa.pmtiles")" -ge 1000000
+          ls -la "$T/mapa.pmtiles"
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          P: ${{ matrix.m.pais }}
+        run: |
+          set -e
+          mkdir -p sal && cd sal
+          N=$(stat -c %s "$T/mapa.pmtiles")
+          # GitHub no admite recursos de 2 GiB o más: en partes que la app junta
+          if [ "$N" -ge 2000000000 ]; then split -b 1900000000 -d -a 1 "$T/mapa.pmtiles" "mapa-$P.pmtiles."; rm "$T/mapa.pmtiles"
+          else mv "$T/mapa.pmtiles" "mapa-$P.pmtiles"; fi
+          ls -la
+          gh release upload mapas-europa mapa-$P.pmtiles* --clobber -R "$GITHUB_REPOSITORY"
+          python3 ../mapas_ficha.py "$P" "$T/contorno.poly" "https://github.com/$GITHUB_REPOSITORY/releases/download/mapas-europa/" \
+            "../ficha-$P.json" $(ls mapa-$P.pmtiles* | sort)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ficha-${{ matrix.m.pais }}
+          path: ficha-${{ matrix.m.pais }}.json
+          retention-days: 2
+
+  ficha:
+    needs: mapa
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ficha-*
+          path: fichas
+          merge-multiple: true
+      - name: Lista de mapas
+        run: |
+          ls fichas || exit 0
+          python3 - <<'EOF'
+          import json, glob, os
+          ruta = "datos/mapas_europa.json"
+          viejo = json.load(open(ruta)) if os.path.exists(ruta) else {"version": 1, "mapas": []}
+          mapas = {m["pais"]: m for m in viejo.get("mapas", [])}
+          for f in glob.glob("fichas/ficha-*.json"):
+              m = json.load(open(f))
+              mapas[m["pais"]] = m      # los que fallaron este mes se quedan con el anterior
+          json.dump({"version": 1, "atribucion": "© colaboradores de OpenStreetMap",
+                     "mapas": sorted(mapas.values(), key=lambda m: m["pais"])},
+                    open(ruta, "w"), separators=(",", ":"), ensure_ascii=False)
+          print(len(mapas), "mapas")
+          EOF
+          git config user.name "atalaya-bot"
+          git config user.email "atalaya-bot@users.noreply.github.com"
+          git add datos/mapas_europa.json
+          git commit -qm "Mapas de Europa $(date +%F)" || exit 0
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

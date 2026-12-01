@@ -28,8 +28,25 @@ FUERA = {"guadeloupe", "guyane", "martinique", "mayotte", "reunion"}
 IMPRESCINDIBLES = {"spain", "portugal"}
 
 
+def paises(idx):
+    """Para los mapas sin conexión (mapas_europa.yml): un extracto por país, sin España ni Andorra (van en el de
+    España). «mapas=[{"pais": "FR", "url": …, "poly": …}, …]»."""
+    fs = {f["properties"]["id"]: f["properties"] for f in idx["features"]}
+    out = []
+    for id_, pais in PAISES.items():
+        p = fs.get(id_)
+        if not p or pais in ("ES", "AD"):
+            continue
+        u = p["urls"]["pbf"]
+        out.append({"pais": pais, "url": u, "poly": u.replace("-latest.osm.pbf", ".poly")})
+    print(f"{len(out)} países", file=sys.stderr)
+    print("mapas=" + json.dumps(out, separators=(",", ":")))
+
+
 def main():
     idx = json.load(open(sys.argv[1], encoding="utf-8"))
+    if len(sys.argv) > 2 and sys.argv[2] == "--paises":
+        return paises(idx)
     fs = {f["properties"]["id"]: f["properties"] for f in idx["features"]}
     hijos = {}
     for p in fs.values():
