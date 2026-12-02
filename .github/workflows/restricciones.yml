@@ -1,0 +1,40 @@
+name: Restricciones de altura y peso (autocaravanas)
+
+# Pasos de altura, peso, anchura y longitud limitados en España y Europa (OpenStreetMap), para avisar a las
+# autocaravanas: versión «poi» (restricciones.json.gz). Ver restricciones.py. Una vez por semana (los viernes).
+on:
+  schedule:
+    - cron: "29 2 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: restricciones
+  cancel-in-progress: false
+
+jobs:
+  restricciones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 260
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pdfplumber==0.11.10 openpyxl==3.1.5
+      - name: Lo de la semana pasada (por si falla algún país)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p salida
+          gh release download poi -p restricciones.json.gz -D salida 2>/dev/null || echo "primera vez"
+      - run: python restricciones.py
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view poi >/dev/null 2>&1 || gh release create poi --title "Sitios de Europa para la app" \
+            --notes "Sitios para autocaravanas y restricciones de altura y peso. Datos © colaboradores de OpenStreetMap (ODbL)."
+          gh release upload poi salida/restricciones.json.gz --clobber
