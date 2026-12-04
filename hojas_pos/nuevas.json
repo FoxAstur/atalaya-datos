@@ -1,0 +1,622 @@
+[
+ {
+  "n": 12,
+  "id": "dgtpdf:F:EI-300:2.45:C",
+  "ext": "ini",
+  "c": "EI-300",
+  "pk": 2.45,
+  "mu": "Santa Eulària des Riu",
+  "fotos_nuevas": 12,
+  "fecha": "2024-08"
+ },
+ {
+  "n": 18,
+  "id": "dgtpdf:F:M-14:1.68:C",
+  "ext": "ini",
+  "c": "M-14",
+  "pk": 1.68,
+  "mu": "Madrid",
+  "fotos_nuevas": 20,
+  "fecha": "2026-07"
+ },
+ {
+  "n": 19,
+  "id": "dgtpdf:F:M-601:0.93:C",
+  "ext": "ini",
+  "c": "M-601",
+  "pk": 0.93,
+  "mu": "Collado Villalba",
+  "fotos_nuevas": 300,
+  "fecha": "2026-11"
+ },
+ {
+  "n": 20,
+  "id": "dgtpdf:F:N-110:113.195:C",
+  "ext": "ini",
+  "c": "N-110",
+  "pk": 113.195,
+  "mu": "Comunidad de Sepúlveda y Riaza",
+  "fotos_nuevas": 82,
+  "fecha": "2025-07"
+ },
+ {
+  "n": 24,
+  "id": "dgtpdf:F:N-234:119.66:D",
+  "ext": "ini",
+  "c": "N-234",
+  "pk": 119.66,
+  "mu": "Teruel",
+  "fotos_nuevas": 9,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 29,
+  "id": "dgtpdf:F:N-340A:1049.45:D",
+  "ext": "ini",
+  "c": "N-340A",
+  "pk": 1049.45,
+  "mu": "Vinaròs",
+  "fotos_nuevas": 163,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 34,
+  "id": "dgtpdf:F:N-432:264.0:C",
+  "ext": "ini",
+  "c": "N-432",
+  "pk": 264.0,
+  "mu": "Córdoba",
+  "fotos_nuevas": 114,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 38,
+  "id": "dgtpdf:F:SG-205:24.3:D",
+  "ext": "ini",
+  "c": "SG-205",
+  "pk": 24.3,
+  "mu": "Cantalejo",
+  "fotos_nuevas": 67,
+  "fecha": "2025-08"
+ },
+ {
+  "n": 43,
+  "id": "dgtpdf:T:EX-110:35.226:D",
+  "ext": "fin",
+  "c": "EX-110",
+  "pk": 35.226,
+  "mu": "Alburquerque",
+  "fotos_nuevas": 11,
+  "fecha": "2023-06"
+ },
+ {
+  "n": 44,
+  "id": "dgtpdf:T:EX-110:35.226:D",
+  "ext": "ini",
+  "c": "EX-110",
+  "pk": 36.745,
+  "mu": "Alburquerque",
+  "fotos_nuevas": 30,
+  "fecha": "2023-06"
+ },
+ {
+  "n": 51,
+  "id": "dgtpdf:T:SA-20:92.436:C",
+  "ext": "fin",
+  "c": "SA-20",
+  "pk": 92.436,
+  "mu": "Carbajosa de la Sagrada",
+  "fotos_nuevas": 15,
+  "fecha": "2024-09"
+ },
+ {
+  "n": 52,
+  "id": "dgtpdf:T:SA-20:92.436:C",
+  "ext": "ini",
+  "c": "SA-20",
+  "pk": 91.961,
+  "mu": "Carbajosa de la Sagrada",
+  "fotos_nuevas": 45,
+  "fecha": "2025-08"
+ },
+ {
+  "n": 57,
+  "id": "dgteq:A-1:15.95:D:linea ",
+  "ext": "ini",
+  "c": "A-1",
+  "pk": 15.95,
+  "mu": "Alcobendas",
+  "fotos_nuevas": 50,
+  "fecha": "2025-08"
+ },
+ {
+  "n": 59,
+  "id": "dgteq:A-1:99.55:D:cintur",
+  "ext": "ini",
+  "c": "A-1",
+  "pk": 99.55,
+  "mu": "Santo Tomé del Puerto",
+  "fotos_nuevas": 114,
+  "fecha": "2025-07"
+ },
+ {
+  "n": 64,
+  "id": "dgteq:A-2:11.8:D:linea ",
+  "ext": "ini",
+  "c": "A-2",
+  "pk": 11.8,
+  "mu": "Madrid",
+  "fotos_nuevas": 109,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 66,
+  "id": "dgteq:A-2:219.5:D:cintur",
+  "ext": "ini",
+  "c": "A-2",
+  "pk": 219.5,
+  "mu": null,
+  "fotos_nuevas": 31,
+  "fecha": "2026-07"
+ },
+ {
+  "n": 67,
+  "id": "dgteq:A-2:317.2:C:cintur",
+  "ext": "ini",
+  "c": "A-2",
+  "pk": 317.2,
+  "mu": "Zaragoza",
+  "fotos_nuevas": 11,
+  "fecha": "2026-10"
+ },
+ {
+  "n": 70,
+  "id": "dgteq:A-30:57.35:D:cintur",
+  "ext": "ini",
+  "c": "A-30",
+  "pk": 57.35,
+  "mu": "Hellín",
+  "fotos_nuevas": 4,
+  "fecha": "2026-08"
+ },
+ {
+  "n": 72,
+  "id": "dgteq:A-31:158.2:D:cintur",
+  "ext": "ini",
+  "c": "A-31",
+  "pk": 158.2,
+  "mu": "Almansa",
+  "fotos_nuevas": 8,
+  "fecha": "2024-01"
+ },
+ {
+  "n": 73,
+  "id": "dgteq:A-31:72.3:D:cintur",
+  "ext": "ini",
+  "c": "A-31",
+  "pk": 72.3,
+  "mu": "Albacete",
+  "fotos_nuevas": 9,
+  "fecha": "2023-09"
+ },
+ {
+  "n": 75,
+  "id": "dgteq:A-355:34.61:D:cintur",
+  "ext": "ini",
+  "c": "A-355",
+  "pk": 34.61,
+  "mu": "Marbella",
+  "fotos_nuevas": 86,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 83,
+  "id": "dgteq:A-395:13.3:D:cintur",
+  "ext": "ini",
+  "c": "A-395",
+  "pk": 13.3,
+  "mu": "Pinos Genil",
+  "fotos_nuevas": 92,
+  "fecha": "2026-07"
+ },
+ {
+  "n": 84,
+  "id": "dgteq:A-395:3.0:C:cintur",
+  "ext": "ini",
+  "c": "A-395",
+  "pk": 3.0,
+  "mu": "Granada",
+  "fotos_nuevas": 113,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 86,
+  "id": "dgteq:A-3:135.973:D:cintur",
+  "ext": "ini",
+  "c": "A-3",
+  "pk": 135.973,
+  "mu": "Cervera del Llano",
+  "fotos_nuevas": 5,
+  "fecha": "2024-03"
+ },
+ {
+  "n": 87,
+  "id": "dgteq:A-3:176.0:C:cintur",
+  "ext": "ini",
+  "c": "A-3",
+  "pk": 176.0,
+  "mu": "Atalaya del Cañavate",
+  "fotos_nuevas": 4,
+  "fecha": "2024-03"
+ },
+ {
+  "n": 88,
+  "id": "dgteq:A-3:339.15:C:cintur",
+  "ext": "ini",
+  "c": "A-3",
+  "pk": 339.15,
+  "mu": "Riba-roja de Túria",
+  "fotos_nuevas": 5,
+  "fecha": "2023-06"
+ },
+ {
+  "n": 89,
+  "id": "dgteq:A-42:16.9:D:linea ",
+  "ext": "ini",
+  "c": "A-42",
+  "pk": 16.9,
+  "mu": "Fuenlabrada",
+  "fotos_nuevas": 66,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 96,
+  "id": "dgteq:A-4:211.97:C:cintur",
+  "ext": "ini",
+  "c": "A-4",
+  "pk": 211.97,
+  "mu": "Valdepeñas",
+  "fotos_nuevas": 13,
+  "fecha": "2026-03"
+ },
+ {
+  "n": 101,
+  "id": "dgteq:A-5:186.95:D:cintur",
+  "ext": "ini",
+  "c": "A-5",
+  "pk": 186.95,
+  "mu": "Saucedilla",
+  "fotos_nuevas": 6,
+  "fecha": "2025-06"
+ },
+ {
+  "n": 102,
+  "id": "dgteq:A-62:233.35:C:cintur",
+  "ext": "ini",
+  "c": "A-62",
+  "pk": 233.35,
+  "mu": "Castellanos de Moriscos",
+  "fotos_nuevas": 7,
+  "fecha": "2024-02"
+ },
+ {
+  "n": 103,
+  "id": "dgteq:A-62:96.93:D:cintur",
+  "ext": "ini",
+  "c": "A-62",
+  "pk": 96.93,
+  "mu": "Dueñas",
+  "fotos_nuevas": 60,
+  "fecha": "2025-09"
+ },
+ {
+  "n": 107,
+  "id": "dgteq:A-66:783.15:D:cintur",
+  "ext": "ini",
+  "c": "A-66",
+  "pk": 783.15,
+  "mu": "El Garrobo",
+  "fotos_nuevas": 8,
+  "fecha": "2026-03"
+ },
+ {
+  "n": 114,
+  "id": "dgteq:A-7:1040.3:C:cintur",
+  "ext": "ini",
+  "c": "A-7",
+  "pk": 1040.3,
+  "mu": "Marbella",
+  "fotos_nuevas": 142,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 115,
+  "id": "dgteq:A-7:1066.2:C:cintur",
+  "ext": "ini",
+  "c": "A-7",
+  "pk": 1066.2,
+  "mu": "Estepona",
+  "fotos_nuevas": 127,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 116,
+  "id": "dgteq:A-7:1067.5:D:cintur",
+  "ext": "ini",
+  "c": "A-7",
+  "pk": 1067.5,
+  "mu": "Estepona",
+  "fotos_nuevas": 232,
+  "fecha": "2024-02"
+ },
+ {
+  "n": 117,
+  "id": "dgteq:A-7:1073.1:D:cintur",
+  "ext": "ini",
+  "c": "A-7",
+  "pk": 1073.1,
+  "mu": "Estepona",
+  "fotos_nuevas": 298,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 119,
+  "id": "dgteq:A-7:323.05:C:cintur",
+  "ext": "ini",
+  "c": "A-7",
+  "pk": 323.05,
+  "mu": "Godella",
+  "fotos_nuevas": 8,
+  "fecha": "2024-02"
+ },
+ {
+  "n": 120,
+  "id": "dgteq:A-7:348.8:D:cintur",
+  "ext": "ini",
+  "c": "A-7",
+  "pk": 348.8,
+  "mu": "Picassent",
+  "fotos_nuevas": 4,
+  "fecha": "2023-03"
+ },
+ {
+  "n": 121,
+  "id": "dgteq:A-7:514.2:D:cintur",
+  "ext": "ini",
+  "c": "A-7",
+  "pk": 514.2,
+  "mu": "Elx/Elche",
+  "fotos_nuevas": 85,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 122,
+  "id": "dgteq:A-7:525.9:C:cintur",
+  "ext": "ini",
+  "c": "A-7",
+  "pk": 525.9,
+  "mu": "Crevillent",
+  "fotos_nuevas": 5,
+  "fecha": "2024-01"
+ },
+ {
+  "n": 132,
+  "id": "dgteq:AC-543:0.8:C:cintur",
+  "ext": "ini",
+  "c": "AC-543",
+  "pk": 0.8,
+  "mu": "Santiago de Compostela",
+  "fotos_nuevas": 35,
+  "fecha": "2025-09"
+ },
+ {
+  "n": 137,
+  "id": "dgteq:AP-4:53.2:D:cintur",
+  "ext": "ini",
+  "c": "AP-4",
+  "pk": 53.2,
+  "mu": "Lebrija",
+  "fotos_nuevas": 8,
+  "fecha": "2024-05"
+ },
+ {
+  "n": 147,
+  "id": "dgteq:CL-601:10.8:C:cintur",
+  "ext": "ini",
+  "c": "CL-601",
+  "pk": 10.8,
+  "mu": "Real Sitio de San Ildefonso",
+  "fotos_nuevas": 74,
+  "fecha": "2025-09"
+ },
+ {
+  "n": 148,
+  "id": "dgteq:CM-101:4.764:D:cintur",
+  "ext": "ini",
+  "c": "CM-101",
+  "pk": 4.764,
+  "mu": "Guadalajara",
+  "fotos_nuevas": 116,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 155,
+  "id": "dgteq:M-104:6.65:C:cintur",
+  "ext": "ini",
+  "c": "M-104",
+  "pk": 6.65,
+  "mu": "Colmenar Viejo",
+  "fotos_nuevas": 6,
+  "fecha": "2024-04"
+ },
+ {
+  "n": 156,
+  "id": "dgteq:M-501:49.92:D:cintur",
+  "ext": "ini",
+  "c": "M-501",
+  "pk": 49.92,
+  "mu": "San Martín de Valdeiglesias",
+  "fotos_nuevas": 102,
+  "fecha": "2026-05"
+ },
+ {
+  "n": 157,
+  "id": "dgteq:M-505:24.175:C:cintur",
+  "ext": "ini",
+  "c": "M-505",
+  "pk": 24.175,
+  "mu": "El Escorial",
+  "fotos_nuevas": 9,
+  "fecha": "2026-04"
+ },
+ {
+  "n": 160,
+  "id": "dgteq:MA-13:0.85:C:cintur",
+  "ext": "ini",
+  "c": "MA-13",
+  "pk": 0.85,
+  "mu": "Palma",
+  "fotos_nuevas": 18,
+  "fecha": "2024-11"
+ },
+ {
+  "n": 161,
+  "id": "dgteq:MA-20:6.05:D:cintur",
+  "ext": "ini",
+  "c": "MA-20",
+  "pk": 6.05,
+  "mu": "Málaga",
+  "fotos_nuevas": 34,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 162,
+  "id": "dgteq:MA-20:6.15:D:cintur",
+  "ext": "ini",
+  "c": "MA-20",
+  "pk": 6.15,
+  "mu": "Palma",
+  "fotos_nuevas": 45,
+  "fecha": "2024-10"
+ },
+ {
+  "n": 169,
+  "id": "dgteq:N-232:216.3:C:cintur",
+  "ext": "ini",
+  "c": "N-232",
+  "pk": 216.3,
+  "mu": "El Burgo de Ebro",
+  "fotos_nuevas": 10,
+  "fecha": "2023-10"
+ },
+ {
+  "n": 170,
+  "id": "dgteq:N-232:359.975:C:cintur",
+  "ext": "ini",
+  "c": "N-232",
+  "pk": 359.975,
+  "mu": "Calahorra",
+  "fotos_nuevas": 34,
+  "fecha": "2023-05"
+ },
+ {
+  "n": 180,
+  "id": "dgteq:N-340:1038.8:C:cintur",
+  "ext": "ini",
+  "c": "N-340",
+  "pk": 1038.8,
+  "mu": "Peníscola/Peñíscola",
+  "fotos_nuevas": 109,
+  "fecha": "2026-06"
+ },
+ {
+  "n": 181,
+  "id": "dgteq:N-340:1040.65:D:cintur",
+  "ext": "ini",
+  "c": "N-340",
+  "pk": 1040.65,
+  "mu": "Peníscola/Peñíscola",
+  "fotos_nuevas": 13,
+  "fecha": "2023-08"
+ },
+ {
+  "n": 185,
+  "id": "dgteq:N-344:13.8:D:cintur",
+  "ext": "ini",
+  "c": "N-344",
+  "pk": 13.8,
+  "mu": "Almería",
+  "fotos_nuevas": 18,
+  "fecha": "2026-07"
+ },
+ {
+  "n": 186,
+  "id": "dgteq:N-351:6.8:C:cintur",
+  "ext": "ini",
+  "c": "N-351",
+  "pk": 6.8,
+  "mu": "La Línea de la Concepción",
+  "fotos_nuevas": 58,
+  "fecha": "2026-07"
+ },
+ {
+  "n": 195,
+  "id": "dgteq:N-550:116.74:D:cintur",
+  "ext": "ini",
+  "c": "N-550",
+  "pk": 116.74,
+  "mu": "Pontevedra",
+  "fotos_nuevas": 15,
+  "fecha": "2025-11"
+ },
+ {
+  "n": 196,
+  "id": "dgteq:N-550:125.2:C:cintur",
+  "ext": "ini",
+  "c": "N-550",
+  "pk": 125.2,
+  "mu": "Pontevedra",
+  "fotos_nuevas": 9,
+  "fecha": "2025-10"
+ },
+ {
+  "n": 200,
+  "id": "dgteq:N-601:194.7:D:cintur",
+  "ext": "ini",
+  "c": "N-601",
+  "pk": 194.7,
+  "mu": "Zaratán",
+  "fotos_nuevas": 17,
+  "fecha": "2024-05"
+ },
+ {
+  "n": 213,
+  "id": "dgteq:SC-20:1.3:C:cintur",
+  "ext": "ini",
+  "c": "SC-20",
+  "pk": 1.3,
+  "mu": "Santiago de Compostela",
+  "fotos_nuevas": 10,
+  "fecha": "2026-10"
+ },
+ {
+  "n": 214,
+  "id": "dgteq:SC-20:10.12:C:cintur",
+  "ext": "ini",
+  "c": "SC-20",
+  "pk": 10.12,
+  "mu": "Santiago de Compostela",
+  "fotos_nuevas": 13,
+  "fecha": "2024-04"
+ },
+ {
+  "n": 215,
+  "id": "dgteq:SE-30:23.2:C:cintur",
+  "ext": "ini",
+  "c": "SE-30",
+  "pk": 23.2,
+  "mu": "Sevilla",
+  "fotos_nuevas": 11,
+  "fecha": "2023-02"
+ }
+]
