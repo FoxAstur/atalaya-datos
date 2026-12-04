@@ -38,9 +38,9 @@ jobs:
             if [ -n "$fecha" ]; then
               horas=$(( ( $(date -u +%s) - $(date -u -d "$fecha" +%s) ) / 3600 ))
               echo "Precios publicados hace $horas h"
-              # (un correo al día como mucho, en la vuelta de las 8 UTC: si no, llegaba uno cada 3 horas)
+              # (un correo al día como mucho, en la vuelta de las 9 UTC: si no, llegaba uno cada 3 horas)
             if [ $horas -gt 48 ]; then
-              if [ "$(date -u +%H)" = "08" ]; then echo "::error::El Ministerio lleva $horas h sin dar precios (su servicio da error 503)"; exit 1; fi
+              if [ "$(date -u +%H)" = "09" ]; then echo "::error::El Ministerio lleva $horas h sin dar precios (su servicio da error 503)"; exit 1; fi
               echo "::warning::El Ministerio lleva $horas h sin dar precios"
             fi
             fi
