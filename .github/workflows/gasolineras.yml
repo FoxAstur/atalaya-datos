@@ -38,7 +38,11 @@ jobs:
             if [ -n "$fecha" ]; then
               horas=$(( ( $(date -u +%s) - $(date -u -d "$fecha" +%s) ) / 3600 ))
               echo "Precios publicados hace $horas h"
-              if [ $horas -gt 48 ]; then echo "::error::El Ministerio lleva más de 2 días sin contestar"; exit 1; fi
+              # (un correo al día como mucho, en la vuelta de las 8 UTC: si no, llegaba uno cada 3 horas)
+            if [ $horas -gt 48 ]; then
+              if [ "$(date -u +%H)" = "08" ]; then echo "::error::El Ministerio lleva $horas h sin dar precios (su servicio da error 503)"; exit 1; fi
+              echo "::warning::El Ministerio lleva $horas h sin dar precios"
+            fi
             fi
             echo "publicar=no" >> "$GITHUB_OUTPUT"
             exit 0
