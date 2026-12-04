@@ -1,0 +1,23 @@
+name: Diagnóstico Ministerio (temporal)
+on: workflow_dispatch
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          U=https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/
+          echo "== IP del runner"; curl -s https://api.ipify.org; echo
+          echo "== curl normal"; curl -sS -o /dev/null -w "%{http_code} %{size_download}\n" --max-time 120 "$U" || true
+          echo "== curl tls1.2"; curl -sS --tlsv1.2 --tls-max 1.2 -o /dev/null -w "%{http_code} %{size_download}\n" --max-time 120 "$U" || true
+          echo "== curl con navegador"; curl -sS -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36" -o /dev/null -w "%{http_code} %{size_download}\n" --max-time 120 "$U" || true
+          echo "== openssl"; echo | timeout 30 openssl s_client -connect sedeaplicaciones.minetur.gob.es:443 -servername sedeaplicaciones.minetur.gob.es 2>&1 | grep -E "Protocol|Cipher|Verify|error|CONNECTED|errno" | head
+          echo "== otra web del Ministerio"; curl -sS -o /dev/null -w "%{http_code}\n" --max-time 60 https://geoportalgasolineras.es/ || true
+          echo "== python legacy"; python3 - <<'P'
+          import ssl, urllib.request
+          c = ssl.create_default_context(); c.options |= 0x4  # OP_LEGACY_SERVER_CONNECT
+          try:
+              with urllib.request.urlopen(urllib.request.Request("https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/", headers={"Accept":"application/json"}), timeout=120, context=c) as r:
+                  print("ok", r.status, len(r.read()))
+          except Exception as e: print("fallo", e)
+          P
