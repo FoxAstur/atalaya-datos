@@ -1,9 +1,11 @@
 # Licitaciones de radares y cámaras de tráfico (TED, España)
 
-Revisado: 2026-11-03 · desde 20241103 · 69 anuncios, 0 nuevos desde la última vez
+Revisado: 2026-12-04 · desde 20241204 · 70 anuncios, 2 nuevos desde la última vez
 
 | Fecha | Comprador | Lugar | Objeto | Encontrado por | |
 |---|---|---|---|---|---|
+| 2026-11-17 | Dirección General de Tráfico | Madrid | **NUEVA** España – Equipo de control del tráfico rodado – Suministro de cinemómetros de velocidad instantánea sobre remolque con protección antivandálica para el control de velocidad en ubicaciones temporales e | cinemómetro | [798994-2026](https://ted.europa.eu/es/notice/-/detail/798994-2026) |
+| 2026-11-12 | Presidencia del Consejo de Administración de la Sociedad Estatal de Infraestructuras del Transporte Terrestre, S.M.E., S.A. | Madrid | **NUEVA** España – Equipo para peajes – Contrato de suministro, instalación, configuración y puesta en marcha de cámaras OCR de lectura de matrículas para los sistemas de peaje de las autopistas de SEITT. | lectura de matrículas | [788445-2026](https://ted.europa.eu/es/notice/-/detail/788445-2026) |
 | 2026-11-02 | Junta de Gobierno del Ayuntamiento de Santander | Santander | España – Servicios de mantenimiento y reparación de software – Implantación, mantenimiento y gestión de una plataforma integral de gestión policial, matriz de comunicaciones con tecnología de videolla | control de velocidad | [759108-2026](https://ted.europa.eu/es/notice/-/detail/759108-2026) |
 | 2026-10-16 | Junta de Gobierno de la Diputación Provincial de Burgos | Burgos | España – Vehículos especiales – Contrato de suministro de 3 camiones de trabajo en altura destinados a las intervenciones en altura de los parques provinciales de bomberos | control de velocidad | [716551-2026](https://ted.europa.eu/es/notice/-/detail/716551-2026) |
 | 2026-10-16 | Servei Català de Trànsit | No consta | España – Radares – Suministro de cinemómetros compactos portátiles láser (SCT-2027-4) | cinemómetro | [716030-2026](https://ted.europa.eu/es/notice/-/detail/716030-2026) |
@@ -72,4 +74,3 @@ Revisado: 2026-11-03 · desde 20241103 · 69 anuncios, 0 nuevos desde la última
 | 2024-12-20 | Junta de Gobierno del Ayuntamiento Dénia | Dénia | España – Aparatos de grabación y reproducción de imágenes y sonido – Sistema de videovigilancia y lectura de matrículas con videograbación para el municipio de Dénia | lectura de matrículas | [785903-2024](https://ted.europa.eu/es/notice/-/detail/785903-2024) |
 | 2024-12-06 | Servei Català de Trànsit | Barcelona | España – Material electrónico, electromecánico y electrotécnico – Reposición de cinemómetros en la red vial catalana (A2 y C58) | cinemómetro | [748556-2024](https://ted.europa.eu/es/notice/-/detail/748556-2024) |
 | 2024-12-04 | Ajuntament de Sabadell | Sabadell | España – Videocámaras – Implantación de la fase 1 de la zona de bajas emisiones de la ciudad de Sabadell | lectura de matrículas | [741764-2024](https://ted.europa.eu/es/notice/-/detail/741764-2024) |
-| 2024-11-11 | Servei Català de Trànsit | Barcelona | España – Servicios de reparación y mantenimiento – Mantenimiento de cinemómetros-rádares del SCT | cinemómetro | [685722-2024](https://ted.europa.eu/es/notice/-/detail/685722-2024) |
