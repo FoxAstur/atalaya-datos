@@ -1,14 +1,14 @@
-# Auditoría 2026-12-04T22:55:32+00:00
+# Auditoría 2026-12-05T13:33:46+00:00
 
 ## Resumen
 
 - comprobados_pk: 1236
 - comprobados_sentido_pk: 1020
 - con_ref: 1486
-- con_rumbo: 2765
+- con_rumbo: 2783
 - con_via: 3699
 - osm_camaras: 5669
-- osm_sin_nuestro: 99
+- osm_sin_nuestro: 100
 - tramos: 367
 
 | Tipo | Hallazgos | Graves |
@@ -288,6 +288,7 @@
 - `osm:n14367109504` 38.34068,-0.57628 2026-11-11 {'highway': 'speed_camera', 'maxspeed': '120'}
 - `osm:n3714381772` 41.19705,-8.58875 2019-10-30 {'highway': 'speed_camera', 'maxspeed': '120'}
 - `osm:n4139225820` 38.74338,-9.18249 2025-12-12 {'direction': 'forward', 'highway': 'speed_camera', 'maxspeed': '80', 'note': 'F080387442', 'ref': 'PT_FIXO 80'}
+- `osm:n4592386393` 38.75393,-9.20888 2025-12-12 {'highway': 'speed_camera', 'maxspeed': '70', 'note': 'F070390463', 'ref': 'PT_FIXO 70'}
 - `osm:n6701045442` 37.03824,-7.94992 2025-12-12 {'direction': 'forward', 'highway': 'speed_camera', 'maxspeed': '70', 'note': 'F070387428', 'ref': 'PT_FIXO 70'}
 - `osm:n10635057610` 40.22128,-8.43944 2025-12-15 {'direction': 'forward', 'highway': 'speed_camera', 'maxspeed': '60', 'note': 'F060390407', 'ref': 'PT_FIXO 60'}
 - `osm:n11206091734` 38.79211,-9.16870 2025-12-12 {'direction': 'forward', 'highway': 'speed_camera', 'maxspeed': '90', 'note': 'F080390478', 'ref': 'PT_FIXO 80'}
