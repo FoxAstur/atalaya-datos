@@ -1197,6 +1197,10 @@
   "mu": "El Puerto de Santa María",
   "pr": "Cádiz"
  },
+ "36.713,-4.529": {
+  "mu": "Málaga",
+  "pr": "Málaga"
+ },
  "36.713,-4.700": {
   "mu": "Cártama",
   "pr": "Málaga"
@@ -2168,6 +2172,7 @@
   "mu": "Moguer",
   "pr": "Huelva"
  },
+ "37.304,-7.057": null,
  "37.305,-7.056": null,
  "37.308,-5.983": {
   "mu": "Dos Hermanas",
@@ -2936,6 +2941,7 @@
   "mu": "Cartagena",
   "pr": "Murcia"
  },
+ "37.689,-4.596": null,
  "37.690,-4.596": null,
  "37.695,-1.020": {
   "mu": "Cartagena",
@@ -5525,6 +5531,7 @@
   "mu": "Xàtiva",
   "pr": "Valencia"
  },
+ "38.992,-6.090": null,
  "38.993,-6.090": null,
  "38.994,-3.852": {
   "mu": "Miguelturra",
@@ -8887,6 +8894,10 @@
   "mu": "Cobeña",
   "pr": "Madrid"
  },
+ "40.573,-3.053": {
+  "mu": "Horche",
+  "pr": "Guadalajara"
+ },
  "40.574,-3.052": null,
  "40.575,-3.240": {
   "mu": "Alovera",
@@ -9170,6 +9181,10 @@
  "40.683,-5.621": {
   "mu": "La Maya",
   "pr": "Salamanca"
+ },
+ "40.684,-3.383": {
+  "mu": "Torrejón del Rey",
+  "pr": "Guadalajara"
  },
  "40.685,-3.786": {
   "mu": "Colmenar Viejo",
@@ -12679,6 +12694,10 @@
   "mu": "Santa Maria de Palautordera",
   "pr": "Barcelona"
  },
+ "41.663,-0.982": {
+  "mu": "Zaragoza",
+  "pr": "Zaragoza"
+ },
  "41.663,-0.983": {
   "mu": "Zaragoza",
   "pr": "Zaragoza"
@@ -13085,6 +13104,10 @@
   "mu": "Altorricón",
   "pr": "Huesca"
  },
+ "41.777,-2.227": {
+  "mu": "Arancón",
+  "pr": "Soria"
+ },
  "41.777,-2.228": {
   "mu": "Arancón",
   "pr": "Soria"
@@ -13274,6 +13297,10 @@
  },
  "41.841,-2.043": {
   "mu": "Matalebreras",
+  "pr": "Soria"
+ },
+ "41.841,-3.097": {
+  "mu": "San Leonardo de Yagüe",
   "pr": "Soria"
  },
  "41.843,2.748": {
@@ -14229,6 +14256,10 @@
   "pr": "Ourense"
  },
  "42.161,-0.413": null,
+ "42.161,-0.414": {
+  "mu": "Huesca",
+  "pr": "Huesca"
+ },
  "42.161,-1.733": {
   "mu": "Alfaro",
   "pr": "La Rioja"
@@ -16715,6 +16746,10 @@
   "mu": "Aisa",
   "pr": "Huesca"
  },
+ "42.775,-8.551": {
+  "mu": "Teo",
+  "pr": "A Coruña"
+ },
  "42.776,-8.402": {
   "mu": "A Estrada",
   "pr": "Pontevedra"
@@ -18602,6 +18637,10 @@
  "43.367,-3.422": {
   "mu": "Limpias",
   "pr": "Cantabria"
+ },
+ "43.367,-5.524": {
+  "mu": "Nava",
+  "pr": "Asturias"
  },
  "43.367,-5.525": {
   "mu": "Nava",

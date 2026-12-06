@@ -1,27 +1,28 @@
-# Auditoría 2026-12-06T13:44:07+00:00
+# Auditoría 2026-12-06T22:39:41+00:00
 
 ## Resumen
 
-- comprobados_pk: 1236
-- comprobados_sentido_pk: 1020
-- con_ref: 1485
-- con_rumbo: 2785
-- con_via: 3695
+- comprobados_pk: 1223
+- comprobados_sentido_pk: 1007
+- con_ref: 1473
+- con_rumbo: 2786
+- con_via: 3704
 - osm_camaras: 5669
 - osm_sin_nuestro: 100
-- tramos: 369
+- tramos: 364
 
 | Tipo | Hallazgos | Graves |
 |---|---:|---:|
 | pk_lejos | 48 | 22 |
 | sin_su_carretera | 39 | 0 |
-| tramo_raro | 26 | 3 |
-| duplicado | 21 | 0 |
+| tramo_raro | 24 | 3 |
+| duplicado | 20 | 0 |
 | fuera_de_via | 12 | 7 |
-| camino_incoherente | 5 | 0 |
-| rumbo_cruzado | 4 | 0 |
-| sentido_dudoso | 3 | 0 |
+| camino_incoherente | 4 | 0 |
+| rumbo_cruzado | 3 | 0 |
 | salida_otra_via | 2 | 0 |
+| sentido_dudoso | 2 | 0 |
+| contra_direccion | 1 | 1 |
 | salida_fuera_de_via | 1 | 0 |
 
 ## pk_lejos
@@ -133,8 +134,6 @@
 - [2] `dgt:GUID_CVM_163340` (DGT feed; A-7 PK 634.615 Creciente) 37.67964,-1.71095: longitud 923 m con los extremos a 990 m en recta
 - [2] `dgt:GUID_CVM_163929` (DGT feed; RM-603 PK 2.65 Creciente) 37.93966,-1.17588: longitud 1261 m con los extremos a 1311 m en recta
 - [2] `dgt:GUID_CVM_164265` (DGT feed; RM-603 PK 1.4 Decreciente) 37.93577,-1.18999: longitud 1266 m con los extremos a 1311 m en recta
-- [2] `dgt:GUID_CVM_164997` (DGT feed; CL-615 PK 1.706 Creciente) 42.03780,-4.55960: longitud 23136 m con los extremos a 31861 m en recta
-- [2] `dgt:GUID_CVM_165001` (DGT feed; CL-613 PK 15.41 Decreciente) 42.21500,-4.84790: longitud 3487 m con los extremos a 16579 m en recta
 - [2] `osm:r17026473` (OpenStreetMap; None PK None ) 40.95498,-5.68599: longitud 351 m con los extremos a 386 m en recta
 - [2] `osm:r18345241` (OpenStreetMap; None PK None ) 41.41380,2.16660: longitud 1250 m con los extremos a 1295 m en recta
 - [2] `osm:r20344505` (OpenStreetMap; None PK None ) 41.29988,2.03448: longitud 712 m con los extremos a 766 m en recta
@@ -149,7 +148,6 @@
 ## duplicado
 
 - [2] `mad:40.40724,-3.74575` (Ayto. Madrid; A-5 PK 5+750, SENTIDO SALIDA PK None Salida) 40.40724,-3.74575: a 34 m de mad:40.40745,-3.74545 (Ayto. Madrid, rumbo 248.0)
-- [2] `dgtpdf:F:N-611:194.33:D` (DGT PDF radares; N-611 PK 194.33 Decreciente) 43.40495,-3.97483: a 28 m de osm:n13526606233b (OpenStreetMap, rumbo 251.0)
 - [2] `dgtpdf:T:SA-20:92.436:C` (DGT PDF radares; SA-20 PK 91.961 Creciente) 40.94246,-5.64202: a 47 m de osm:r19471412 (OpenStreetMap, rumbo None)
 - [2] `dgt:GUID_CVM_165308` (DGT feed; TF-5 PK 20.66 Creciente) 28.47274,-16.42682: a 8 m de osm:n992000673 (OpenStreetMap, rumbo 277.7)
 - [2] `osm:n4756348598` (OpenStreetMap; None PK None ) 39.98485,-0.03705: a 30 m de osm:n8119271103 (OpenStreetMap, rumbo None)
@@ -188,7 +186,6 @@
 ## camino_incoherente
 
 - [2] `dgteq:N-351:6.8:C:cintur` (DGT PDF cámaras; N-351 PK 6.8 Creciente) 36.15754,-5.35226: 3 camino(s) de aproximación que no acaban en el punto o llegan con otro rumbo
-- [2] `dgt:GUID_CABINACINEMOMETRO_165908` (DGT feed; N-320 PK 259.332 Creciente) 40.57446,-3.05186: 1 camino(s) de aproximación que no acaban en el punto o llegan con otro rumbo
 - [2] `osm:n2378266833` (OpenStreetMap; None PK None ) 41.53422,2.21058: 1 camino(s) de aproximación que no acaban en el punto o llegan con otro rumbo
 - [2] `osm:n2378267261` (OpenStreetMap; None PK None ) 43.21176,-8.69152: 5 camino(s) de aproximación que no acaban en el punto o llegan con otro rumbo
 - [2] `osm:n8376349411` (OpenStreetMap; None PK None ) 41.62987,2.16581: 2 camino(s) de aproximación que no acaban en el punto o llegan con otro rumbo
@@ -198,18 +195,20 @@
 - [2] `man:vinalesa-stop` (Ayuntamiento / prensa (situada a mano); Carrer Major PK None ) 39.53868,-0.36975: rumbo 18° y las vías a menos de 30 m van a [88, 90, 91, 94, 95]° (o su opuesto)
 - [2] `sct:40.73027,0.59360` (Cataluña (SCT); N-340 PK 1084.318 ) 40.73136,0.59085: rumbo 56° y las vías a menos de 30 m van a [2, 178]° (o su opuesto)
 - [2] `dgt:GUID_CABINACINEMOMETRO_120601` (DGT feed; CV-91 PK 18.888 Decreciente) 38.09746,-0.72200: rumbo 340° y las vías a menos de 30 m van a [102, 106, 109]° (o su opuesto)
-- [2] `dgt:GUID_CABINACINEMOMETRO_165908` (DGT feed; N-320 PK 259.332 Creciente) 40.57446,-3.05186: rumbo 287° y las vías a menos de 30 m van a [31]° (o su opuesto)
-
-## sentido_dudoso
-
-- [3] `dgt:GUID_CABINACINEMOMETRO_120025` (DGT feed; N-234 PK 75.808 Decreciente) 40.12388,-0.76951: «Decreciente» va hacia 117° y el rumbo es 189°
-- [3] `dgt:GUID_CABINACINEMOMETRO_165670` (DGT feed; AC-862 PK 37.6 Creciente) 43.64023,-7.92840: «Creciente» va hacia 84° y el rumbo es 154°
-- [3] `dgt:GUID_CABINACINEMOMETRO_165908` (DGT feed; N-320 PK 259.332 Creciente) 40.57446,-3.05186: «Creciente» va hacia 27° y el rumbo es 287°
 
 ## salida_otra_via
 
 - [2] `dgtpdf:T:AS-19:3.55:D` (DGT PDF radares; AS-19 PK 4.58 Decreciente) 43.55530,-5.73912: la salida no está sobre la AS-19
 - [2] `ansr:EN261:97.06:A` (Portugal: ANSR (red SINCRO); EN261 PK 97.06 Ambos) 37.88866,-8.20341: la salida no está sobre la EN261
+
+## sentido_dudoso
+
+- [3] `dgt:GUID_CABINACINEMOMETRO_120025` (DGT feed; N-234 PK 75.808 Decreciente) 40.12388,-0.76951: «Decreciente» va hacia 117° y el rumbo es 189°
+- [3] `dgt:GUID_CABINACINEMOMETRO_165670` (DGT feed; AC-862 PK 37.6 Creciente) 43.64023,-7.92840: «Creciente» va hacia 84° y el rumbo es 154°
+
+## contra_direccion
+
+- [1] `dgt:GUID_CABINACINEMOMETRO_120569` (DGT feed; V-30 PK 8.772 Decreciente) 39.46902,-0.42085: rumbo 151° contra el único sentido de V30 (a 5 m) y ninguna calzada a favor a menos de 60 m
 
 ## salida_fuera_de_via
 
