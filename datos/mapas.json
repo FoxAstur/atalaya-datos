@@ -4,9 +4,9 @@
   {
    "id": "espana",
    "nombre": "España (con las islas, Ceuta y Melilla) y Andorra",
-   "bytes": 1354326460,
-   "sha256": "ef1b9b594b90f3ebba38f9d049a063a0ad815d83627a9929060686ff95e52249",
-   "fecha": "2026-11-30T12:11",
+   "bytes": 1357947547,
+   "sha256": "23f84a65d273e5c42e1ac7f294577db70c900a1eb5c473bd427baa06310eb7c3",
+   "fecha": "2026-12-07T12:00",
    "url": "https://github.com/FoxAstur/atalaya-datos/releases/download/mapas/espana.pmtiles",
    "zonas": [
     [
@@ -31,7 +31,7 @@
    "atribucion": "© colaboradores de OpenStreetMap",
    "extras": {
     "url": "https://github.com/FoxAstur/atalaya-datos/releases/download/mapas/extras.pmtiles",
-    "bytes": 90424126
+    "bytes": 90483583
    }
   }
  ]
