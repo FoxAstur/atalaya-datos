@@ -1,22 +1,22 @@
-# Auditoría 2026-12-09T01:36:40+00:00
+# Auditoría 2026-12-09T18:09:04+00:00
 
 ## Resumen
 
 - comprobados_pk: 1236
 - comprobados_sentido_pk: 1020
 - con_ref: 1485
-- con_rumbo: 2789
+- con_rumbo: 2791
 - con_via: 3698
 - osm_camaras: 5669
 - osm_sin_nuestro: 100
-- tramos: 370
+- tramos: 373
 
 | Tipo | Hallazgos | Graves |
 |---|---:|---:|
 | pk_lejos | 48 | 22 |
 | sin_su_carretera | 39 | 0 |
 | tramo_raro | 26 | 3 |
-| duplicado | 21 | 0 |
+| duplicado | 20 | 0 |
 | fuera_de_via | 12 | 7 |
 | camino_incoherente | 5 | 0 |
 | rumbo_cruzado | 4 | 0 |
@@ -167,7 +167,6 @@
 - [2] `osm:r20241589` (OpenStreetMap; None PK None ) 28.99111,-13.74144: a 0 m de osm:r20241618 (OpenStreetMap, rumbo None)
 - [2] `osm:r20241608` (OpenStreetMap; None PK None ) 29.01138,-13.73335: a 0 m de osm:r20241617 (OpenStreetMap, rumbo None)
 - [2] `osm:n992003228` (OpenStreetMap; None PK None ) 41.39437,2.15097: a 49 m de osm:n992006578 (OpenStreetMap, rumbo 323.8)
-- [2] `ansr:A3:16.9:N` (Portugal: ANSR (red SINCRO); A3 PK 16.9 Norte-Sul) 41.30526,-8.53101: a 13 m de osm:n1516917421 (OpenStreetMap, rumbo None)
 - [2] `ansr:A42:9.1:E` (Portugal: ANSR (red SINCRO); A42 PK 9.1 Este-Oeste) 41.26104,-8.37311: a 23 m de osm:n12066644039 (OpenStreetMap, rumbo None)
 
 ## fuera_de_via
