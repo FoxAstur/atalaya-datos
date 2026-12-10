@@ -1,4 +1,4 @@
-# Auditoría 2026-12-10T06:09:03+00:00
+# Auditoría 2026-12-10T19:53:19+00:00
 
 ## Resumen
 
@@ -6,10 +6,10 @@
 - comprobados_sentido_pk: 1020
 - con_ref: 1485
 - con_rumbo: 2791
-- con_via: 3698
+- con_via: 3694
 - osm_camaras: 5669
-- osm_sin_nuestro: 100
-- tramos: 373
+- osm_sin_nuestro: 103
+- tramos: 374
 
 | Tipo | Hallazgos | Graves |
 |---|---:|---:|
@@ -282,6 +282,8 @@
 - `osm:n13610015792` 36.90286,-6.07139 2026-07-14 {'highway': 'speed_camera', 'maxspeed': '70'}
 - `osm:n13622823996` 40.71435,-3.79364 2026-03-06 {'highway': 'speed_camera', 'maxspeed': '80'}
 - `osm:n13624945402` 39.49454,-0.42485 2026-03-07 {'direction': '230', 'highway': 'speed_camera', 'maxspeed': '80'}
+- `osm:n13981133081` 40.43454,-2.51937 2026-07-01 {'highway': 'speed_camera'}
+- `osm:n14116965974` 41.77296,2.73971 2026-08-24 {'highway': 'speed_camera'}
 - `osm:n14169137330` 37.33157,-5.84046 2026-09-10 {'direction': '280', 'highway': 'speed_camera', 'maxspeed': '30'}
 - `osm:n14367109504` 38.34068,-0.57628 2026-11-11 {'highway': 'speed_camera', 'maxspeed': '120'}
 - `osm:n3714381772` 41.19705,-8.58875 2019-10-30 {'highway': 'speed_camera', 'maxspeed': '120'}
@@ -304,6 +306,7 @@
 - `osm:r15824408` 36.54663,-4.66933  {'enforcement': 'maxspeed', 'maxspeed': '50'}
 - `osm:r15896698` 38.02615,-3.77256  {'enforcement': 'maxspeed', 'maxspeed': '90'}
 - `osm:r18375567` 43.25587,-4.06522  {'enforcement': 'traffic_signals', 'name': 'Control semafórico del túnel'}
+- `osm:r19583152` 42.66137,-5.62451  {'enforcement': 'maxspeed', 'maxspeed': '90'}
 - `osm:r19669928` 42.24806,-8.69454  {'enforcement': 'maxspeed', 'maxspeed': '100'}
 - `osm:r19685367` 42.19508,2.52653  {'enforcement': 'maxspeed', 'maxspeed': '100'}
 - `osm:r19685448` 41.53980,1.85767  {'enforcement': 'maxspeed', 'maxspeed': '100'}
