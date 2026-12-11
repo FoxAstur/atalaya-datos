@@ -1,5 +1,7 @@
 # atalaya-datos
 
+[![On GitHub's Eye View](https://img.shields.io/badge/on-GitHub's_Eye_View-39d0ff)](https://johnnythetank.github.io/githubs-eye-view/#layers=iberia-speed-cameras)
+
 Radares y cámaras de control de tráfico de España en un único fichero, regenerado cada día por GitHub Actions
 para la app [Atalaya](https://github.com/FoxAstur/atalaya).
 
