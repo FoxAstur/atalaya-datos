@@ -1,0 +1,1 @@
+https://nap.dgt.es/datex2/v3/miterd/EnergyInfrastructureTablePublication/electrolineras.xml -> 200 84462196 text/xml; charset=utf-8
