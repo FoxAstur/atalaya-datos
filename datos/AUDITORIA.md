@@ -1,4 +1,4 @@
-# Auditoría 2026-12-13T06:16:26+00:00
+# Auditoría 2026-12-14T06:49:51+00:00
 
 ## Resumen
 
@@ -6,9 +6,9 @@
 - comprobados_sentido_pk: 1020
 - con_ref: 1478
 - con_rumbo: 2782
-- con_via: 3648
+- con_via: 3647
 - osm_camaras: 5669
-- osm_sin_nuestro: 155
+- osm_sin_nuestro: 156
 - tramos: 374
 
 | Tipo | Hallazgos | Graves |
@@ -244,6 +244,7 @@
 - `osm:n3901483333` 42.45540,1.94235 2020-09-17 {'enforcement': 'maxspeed', 'highway': 'speed_camera'}
 - `osm:n4587398829` 41.31477,1.18087 2025-10-09 {'direction': '300', 'highway': 'speed_camera', 'maxspeed': '60'}
 - `osm:n4838340298` 42.25140,-8.68574 2025-10-02 {'direction': '20', 'highway': 'speed_camera', 'maxspeed': '100'}
+- `osm:n4939075918` 40.36136,-3.68846 2025-12-18 {'highway': 'speed_camera'}
 - `osm:n4958102690` 41.52368,2.16454 2025-09-09 {'highway': 'speed_camera', 'maxspeed': '120'}
 - `osm:n5744469677` 41.61139,0.62359 2022-01-30 {'highway': 'speed_camera', 'maxspeed': '50'}
 - `osm:n6926374946` 36.54663,-4.66933 2023-05-08 {'direction': '90', 'highway': 'speed_camera', 'maxspeed': '50'}
