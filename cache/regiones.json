@@ -679,6 +679,10 @@
   "mu": "San Roque",
   "pr": "Cádiz"
  },
+ "36.220,-5.374": {
+  "mu": "San Roque",
+  "pr": "Cádiz"
+ },
  "36.227,-5.571": {
   "mu": "Los Barrios",
   "pr": "Cádiz"
@@ -848,6 +852,10 @@
   "mu": "Marbella",
   "pr": "Málaga"
  },
+ "36.496,-6.144": {
+  "mu": "Puerto Real",
+  "pr": "Cádiz"
+ },
  "36.498,-4.688": {
   "mu": "Mijas",
   "pr": "Málaga"
@@ -975,6 +983,10 @@
  },
  "36.582,-5.067": {
   "mu": "Benahavís",
+  "pr": "Málaga"
+ },
+ "36.584,-4.603": {
+  "mu": "Fuengirola",
   "pr": "Málaga"
  },
  "36.586,-4.587": {
@@ -1209,6 +1221,10 @@
   "mu": "El Puerto de Santa María",
   "pr": "Cádiz"
  },
+ "36.713,-4.432": {
+  "mu": "Málaga",
+  "pr": "Málaga"
+ },
  "36.713,-4.529": {
   "mu": "Málaga",
   "pr": "Málaga"
@@ -1227,6 +1243,10 @@
  },
  "36.714,-4.583": {
   "mu": "Cártama",
+  "pr": "Málaga"
+ },
+ "36.715,-4.448": {
+  "mu": "Málaga",
   "pr": "Málaga"
  },
  "36.716,-4.476": {
@@ -3015,6 +3035,10 @@
   "mu": "Jaén",
   "pr": "Jaén"
  },
+ "37.758,-1.464": {
+  "mu": "Totana",
+  "pr": "Murcia"
+ },
  "37.761,-4.824": {
   "mu": "Córdoba",
   "pr": "Córdoba"
@@ -3482,6 +3506,10 @@
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "37.970,-1.123": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "37.970,-1.127": {
   "mu": "Murcia",
   "pr": "Murcia"
@@ -3498,11 +3526,39 @@
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "37.972,-1.119": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "37.973,-0.694": {
   "mu": "Torrevieja",
   "pr": "Alicante"
  },
+ "37.973,-1.164": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "37.973,-1.169": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "37.973,-1.173": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "37.973,-1.174": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "37.973,-1.179": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "37.973,-1.186": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "37.973,-1.191": {
   "mu": "Murcia",
   "pr": "Murcia"
  },
@@ -3519,6 +3575,14 @@
   "pr": "Murcia"
  },
  "37.974,-1.155": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "37.974,-1.156": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "37.975,-1.117": {
   "mu": "Murcia",
   "pr": "Murcia"
  },
@@ -3702,6 +3766,10 @@
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "37.998,-1.147": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "37.999,-1.138": {
   "mu": "Murcia",
   "pr": "Murcia"
@@ -3726,6 +3794,14 @@
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "38.003,-1.181": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.004,-1.142": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "38.004,-1.171": {
   "mu": "Murcia",
   "pr": "Murcia"
@@ -3739,6 +3815,10 @@
   "pr": "Murcia"
  },
  "38.006,-1.079": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.006,-1.138": {
   "mu": "Murcia",
   "pr": "Murcia"
  },
@@ -3858,6 +3938,10 @@
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "38.015,-1.178": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "38.016,-0.699": {
   "mu": "Torrevieja",
   "pr": "Alicante"
@@ -3896,6 +3980,10 @@
  },
  "38.017,-1.161": {
   "mu": "Murcia",
+  "pr": "Murcia"
+ },
+ "38.017,-1.182": {
+  "mu": "Molina de Segura",
   "pr": "Murcia"
  },
  "38.018,-1.051": {
@@ -4557,6 +4645,10 @@
   "mu": "Monforte del Cid",
   "pr": "Alicante"
  },
+ "38.390,-4.958": {
+  "mu": "Alcaracejos",
+  "pr": "Córdoba"
+ },
  "38.395,-6.332": {
   "mu": "Puebla de Sancho Pérez",
   "pr": "Badajoz"
@@ -4859,6 +4951,10 @@
  "38.655,-6.722": {
   "mu": "Nogales",
   "pr": "Badajoz"
+ },
+ "38.661,-3.456": {
+  "mu": "Santa Cruz de Mudela",
+  "pr": "Ciudad Real"
  },
  "38.661,-4.296": {
   "mu": "Brazatortas",
@@ -5698,6 +5794,10 @@
  "39.053,-2.642": {
   "mu": "El Bonillo",
   "pr": "Albacete"
+ },
+ "39.058,-3.503": {
+  "mu": "Daimiel",
+  "pr": "Ciudad Real"
  },
  "39.058,-6.508": {
   "mu": "La Nava de Santiago",
@@ -6641,6 +6741,10 @@
   "mu": "Palma",
   "pr": "Illes Balears"
  },
+ "39.608,3.283": {
+  "mu": "Sant Llorenç des Cardassar",
+  "pr": "Illes Balears"
+ },
  "39.609,-3.186": {
   "mu": "La Villa de Don Fadrique",
   "pr": "Toledo"
@@ -6652,6 +6756,10 @@
  "39.614,-6.650": {
   "mu": "Navas del Madroño",
   "pr": "Cáceres"
+ },
+ "39.615,3.290": {
+  "mu": "Sant Llorenç des Cardassar",
+  "pr": "Illes Balears"
  },
  "39.618,-0.335": {
   "mu": "el Puig de Santa Maria",
@@ -11541,6 +11649,10 @@
  "41.489,-4.197": {
   "mu": "Campaspero",
   "pr": "Valladolid"
+ },
+ "41.489,-5.726": {
+  "mu": "Zamora",
+  "pr": "Zamora"
  },
  "41.489,2.060": {
   "mu": "Sant Cugat del Vallès",
