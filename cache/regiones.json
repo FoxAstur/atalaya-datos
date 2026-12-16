@@ -977,6 +977,10 @@
   "mu": "Mijas",
   "pr": "Málaga"
  },
+ "36.576,-4.618": {
+  "mu": "Mijas",
+  "pr": "Málaga"
+ },
  "36.581,-4.707": {
   "mu": "Mijas",
   "pr": "Málaga"
@@ -2206,6 +2210,10 @@
  },
  "37.304,-7.057": null,
  "37.305,-7.056": null,
+ "37.307,-5.983": {
+  "mu": "Dos Hermanas",
+  "pr": "Sevilla"
+ },
  "37.308,-5.983": {
   "mu": "Dos Hermanas",
   "pr": "Sevilla"
@@ -3778,6 +3786,10 @@
   "mu": "Murcia",
   "pr": "Murcia"
  },
+ "38.001,-1.212": {
+  "mu": "Murcia",
+  "pr": "Murcia"
+ },
  "38.002,-1.077": {
   "mu": "Murcia",
   "pr": "Murcia"
@@ -4641,11 +4653,16 @@
   "mu": "Monforte del Cid",
   "pr": "Alicante"
  },
+ "38.388,-4.929": null,
  "38.389,-0.737": {
   "mu": "Monforte del Cid",
   "pr": "Alicante"
  },
  "38.390,-4.958": {
+  "mu": "Alcaracejos",
+  "pr": "Córdoba"
+ },
+ "38.390,-4.959": {
   "mu": "Alcaracejos",
   "pr": "Córdoba"
  },
