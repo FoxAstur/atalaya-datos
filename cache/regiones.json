@@ -2270,6 +2270,10 @@
   "mu": "Alcalá de Guadaíra",
   "pr": "Sevilla"
  },
+ "37.332,-5.986": {
+  "mu": "Sevilla",
+  "pr": "Sevilla"
+ },
  "37.335,-5.734": {
   "mu": "Mairena del Alcor",
   "pr": "Sevilla"
@@ -2568,6 +2572,10 @@
   "mu": "Sevilla",
   "pr": "Sevilla"
  },
+ "37.414,-6.164": {
+  "mu": "Olivares",
+  "pr": "Sevilla"
+ },
  "37.415,-5.953": {
   "mu": "Sevilla",
   "pr": "Sevilla"
@@ -2596,8 +2604,20 @@
   "mu": "Sevilla",
   "pr": "Sevilla"
  },
+ "37.418,-6.157": {
+  "mu": "Olivares",
+  "pr": "Sevilla"
+ },
  "37.419,-5.946": {
   "mu": "Sevilla",
+  "pr": "Sevilla"
+ },
+ "37.420,-6.152": {
+  "mu": "Olivares",
+  "pr": "Sevilla"
+ },
+ "37.421,-6.160": {
+  "mu": "Olivares",
   "pr": "Sevilla"
  },
  "37.422,-5.947": {
