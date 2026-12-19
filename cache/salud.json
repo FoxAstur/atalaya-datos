@@ -2,5 +2,9 @@
  "DGT PDF cámaras": {
   "desde": "2026-12-18T20:33+00:00",
   "ultimo": "⚠️ falló (www.dgt.es: The read operation timed out); se mantienen 249 de la vez anterior"
+ },
+ "Portugal: ANSR (red SINCRO)": {
+  "desde": "2026-12-19T19:43+00:00",
+  "ultimo": "⚠️ falló (Expecting value: line 1 column 1 (char 0)); se mantienen 119 de la vez anterior"
  }
 }
