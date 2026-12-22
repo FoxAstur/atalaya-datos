@@ -3,7 +3,9 @@
 Junta las teselas de la red viaria hechas por zonas (red_compacta.py sobre cada extracto de Geofabrik) y las
 reparte por países para la app.
 
-uso: red_unir.py ENTRADAS SALIDA
+uso: red_unir.py ENTRADAS SALIDA [FIJAS]
+  FIJAS:    (opcional) carpeta con teselas *.bin que se publican tal cual en vez de las recién hechas: las de la
+            frontera con los países que no se renuevan (red_frontera.py)
   ENTRADAS: una carpeta con una subcarpeta por zona; cada una con sus *.bin y un fichero «pais» (ES, FR…)
   SALIDA:   teselas/ (todas, ya juntas), red-XX.zip por país, red.zip + indice.json (España, Portugal y
             Andorra, como siempre: las versiones viejas de la app siguen bajándolo) y paises.json:
@@ -106,6 +108,7 @@ def juntar(listas):
 
 def main():
     entradas, salida = sys.argv[1], sys.argv[2]
+    fijas = sys.argv[3] if len(sys.argv) > 3 else None
     zonas = sorted(d for d in os.listdir(entradas) if os.path.isdir(os.path.join(entradas, d)))
     de_tesela = defaultdict(list)       # "f_c" → [carpeta de zona]
     paises_de = defaultdict(set)        # "f_c" → {país}
@@ -124,7 +127,11 @@ def main():
     hashes, info = {}, {}
     for k, rutas in sorted(de_tesela.items()):
         fi, co = map(int, k.split("_"))
-        if len(rutas) == 1:
+        fija = os.path.join(fijas, k + ".bin") if fijas else None
+        if fija and os.path.exists(fija):
+            datos = open(fija, "rb").read()
+            nv = None
+        elif len(rutas) == 1:
             datos = open(os.path.join(rutas[0], k + ".bin"), "rb").read()
             nv = None
         else:

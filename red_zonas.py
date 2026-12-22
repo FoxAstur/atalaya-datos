@@ -2,7 +2,8 @@
 """
 Las zonas de Geofabrik con las que se hace la red viaria de Europa (para la matriz de red.yml).
 
-uso: red_zonas.py index-v1-nogeom.json   → escribe «zonas=[…]» (para GITHUB_OUTPUT)
+uso: red_zonas.py index-v1-nogeom.json [--iberia]   → escribe «zonas=[…]» (para GITHUB_OUTPUT)
+--iberia: solo España (con Canarias), Portugal y Andorra (la renovación de cada semana).
 Cada zona: {"id": "france-alsace", "pais": "FR", "url": "https://…osm.pbf"}. Los países grandes van por
 regiones (cada trabajo cabe holgado en la memoria de la máquina y van en paralelo).
 """
@@ -26,6 +27,7 @@ GRANDES = {"france", "germany", "italy", "great-britain", "poland"}
 FUERA = {"guadeloupe", "guyane", "martinique", "mayotte", "reunion"}
 # sin esto no se publica nada (para no dejar la app sin la red de casa si falla el índice)
 IMPRESCINDIBLES = {"spain", "portugal"}
+IBERIA = {"ES", "PT", "AD"}
 
 
 def paises(idx):
@@ -65,6 +67,8 @@ def main():
     can = fs.get("canary-islands")
     if can:
         zonas.append({"id": "canary-islands", "pais": "ES", "url": can["urls"]["pbf"]})
+    if "--iberia" in sys.argv[2:]:
+        zonas = [z for z in zonas if z["pais"] in IBERIA]
     print(f"{len(zonas)} zonas", file=sys.stderr)
     print("zonas=" + json.dumps(zonas, separators=(",", ":")))
 

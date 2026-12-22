@@ -4,11 +4,21 @@ name: Red viaria compacta (app 3)
 # qué vía vas y su límite. Cada zona de Geofabrik se hace en su propio trabajo (en paralelo); al final se juntan y
 # se reparten por países: red-XX.zip + paises.json (la app baja solo los países por los que viajas) y, como
 # siempre, red.zip + indice.json con España y Portugal. Se publica como versión "red" (no en el historial de git).
-# La red cambia poco: una vez al mes basta.
+# Cada semana se renuevan España, Portugal y Andorra (calles nuevas, cambios de sentido); toda Europa, una vez al mes.
 on:
   schedule:
-    - cron: "23 2 9 * *"    # el día 9 de cada mes
+    - cron: "23 2 9 * *"    # toda Europa: el día 9 de cada mes (si se cambia, también en ALCANCE)
+    - cron: "43 4 * * 1"    # solo Iberia: los lunes, con el extracto del domingo
   workflow_dispatch:
+    inputs:
+      alcance:
+        description: "Qué renovar"
+        type: choice
+        options: [iberia, europa]
+        default: iberia
+
+env:
+  ALCANCE: ${{ github.event_name == 'workflow_dispatch' && inputs.alcance || (github.event.schedule == '23 2 9 * *' && 'europa' || 'iberia') }}
 
 permissions:
   contents: write
@@ -27,7 +37,7 @@ jobs:
       - id: z
         run: |
           curl -sSfL --retry 5 --connect-timeout 30 -o indice-geofabrik.json https://download.geofabrik.de/index-v1-nogeom.json
-          python3 red_zonas.py indice-geofabrik.json >> "$GITHUB_OUTPUT"
+          python3 red_zonas.py indice-geofabrik.json $([ "$ALCANCE" = iberia ] && echo --iberia) >> "$GITHUB_OUTPUT"
 
   zona:
     needs: zonas
@@ -96,7 +106,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           ls zonas | wc -l
-          test -d zonas/red-spain && test -d zonas/red-portugal
+          # sin alguna de estas no se publica nada (sin Canarias, España saldría incompleta)
+          test -d zonas/red-spain && test -d zonas/red-portugal && test -d zonas/red-canary-islands
           # un país al que le falta alguna zona (falló su trabajo) no se publica a medias: se queda el del mes pasado
           python3 - <<'EOF' > incompletos.txt
           import json, os, shutil
@@ -108,15 +119,26 @@ jobs:
           print(" ".join(sorted(falta)))
           EOF
           echo "incompletos: $(cat incompletos.txt)"
-          python red_unir.py zonas salida
-          gh release download red -p paises.json -O viejo.json 2>/dev/null || echo '{"paises":{}}' > viejo.json
+          if [ "$ALCANCE" = iberia ]; then
+            # el resto de Europa se queda como está: hace falta sí o sí lo publicado
+            test -z "$(cat incompletos.txt)"
+            gh release download red -p paises.json -O viejo.json
+          else
+            gh release download red -p paises.json -O viejo.json 2>/dev/null || echo '{"paises":{}}' > viejo.json
+          fi
+          python red_frontera.py viejo.json zonas fijas publicado
+          python red_unir.py zonas salida fijas
           python3 - <<'EOF'
-          import json
+          import json, os, sys
           falta = open("incompletos.txt").read().split()
           viejo = json.load(open("viejo.json")).get("paises", {})
           nuevo = json.load(open("salida/paises.json"))
-          for p in falta:
-              if p in viejo:
+          # un extracto a medias no pisa lo bueno: España y Portugal no encogen un 10 % de una vez para otra
+          for p in ("ES", "PT"):
+              if p in viejo and nuevo["paises"][p]["b"] < 0.9 * viejo[p]["b"]:
+                  sys.exit(f"{p} sale mucho más pequeño que lo publicado: no se publica")
+          for p in (viejo if os.environ["ALCANCE"] == "iberia" else falta):
+              if p in viejo and p not in nuevo["paises"]:
                   nuevo["paises"][p] = viejo[p]
           json.dump(nuevo, open("salida/paises.json", "w"), separators=(",", ":"), sort_keys=True)
           EOF
@@ -126,9 +148,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view red >/dev/null 2>&1 || gh release create red --title "Red viaria compacta" \
-            --notes "Red de carreteras de Europa para la app, por países (datos © colaboradores de OpenStreetMap, ODbL). Se regenera cada mes."
+            --notes "Red de carreteras de Europa para la app, por países (datos © colaboradores de OpenStreetMap, ODbL). España, Portugal y Andorra se renuevan cada semana; el resto, cada mes."
           # primero los países y lo de siempre; paises.json al final (así nunca apunta a un zip que aún no está)
           gh release upload red salida/red-*.zip --clobber
           gh release upload red salida/red.zip salida/indice.json --clobber
           gh release upload red salida/paises.json --clobber
-          gh release edit red --notes "Red de carreteras de Europa para la app, por países (datos © colaboradores de OpenStreetMap, ODbL). Se regenera cada mes."
+          gh release edit red --notes "Red de carreteras de Europa para la app, por países (datos © colaboradores de OpenStreetMap, ODbL). España, Portugal y Andorra se renuevan cada semana; el resto, cada mes."
