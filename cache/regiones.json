@@ -8671,6 +8671,10 @@
   "mu": "Madrid",
   "pr": "Madrid"
  },
+ "40.456,-3.667": {
+  "mu": "Madrid",
+  "pr": "Madrid"
+ },
  "40.457,0.457": {
   "mu": "Vinaròs",
   "pr": "Castellón"
@@ -8711,6 +8715,10 @@
  },
  "40.464,-3.456": {
   "mu": "Torrejón de Ardoz",
+  "pr": "Madrid"
+ },
+ "40.466,-3.666": {
+  "mu": "Madrid",
   "pr": "Madrid"
  },
  "40.468,-3.424": {
