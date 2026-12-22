@@ -62,11 +62,20 @@ jobs:
           f=red/tmp/zona.osm.pbf
           # Geofabrik rechaza conexiones si le llegan muchas a la vez: sin prisa, con esperas al azar y reintentos
           sleep $((RANDOM % 90))
-          bajar() { for i in 1 2 3 4 5 6 7 8; do rm -f "$f" "$f.aria2"
-            aria2c -q -x 2 -s 2 -k 20M --max-tries=3 --retry-wait=20 --lowest-speed-limit=100K -d red/tmp -o zona.osm.pbf "$1" && return 0
-            curl -sSfL --retry 3 --retry-delay 20 --connect-timeout 30 --max-time 3600 -o "$f" "$1" && return 0
-            echo "reintento $i"; sleep $((60 + RANDOM % 120)); done; return 1; }
-          bajar "${{ matrix.z.url }}"
+          bajar() { for i in 1 2 3 4 5 6 7 8; do
+            # el espejo ($2), desde el tercer intento
+            for u in "$1" $([ $i -ge 3 ] && echo "${2:-}"); do rm -f "$f" "$f.aria2"
+              aria2c -q -x 2 -s 2 -k 20M --max-tries=3 --retry-wait=20 --lowest-speed-limit=100K -d red/tmp -o zona.osm.pbf "$u" && return 0
+              curl -sSfL --retry 3 --retry-delay 20 --connect-timeout 30 --max-time 3600 -o "$f" "$u" && return 0
+              echo "reintento $i: $u"; done
+            sleep $((60 + RANDOM % 120)); done; return 1; }
+          # las de casa, si Geofabrik bloquea esta máquina, del espejo de OpenStreetMap France (como mapas.yml)
+          F=https://download.openstreetmap.fr/extracts; espejo=
+          case "${{ matrix.z.id }}" in
+            spain|portugal|andorra) espejo="$F/europe/${{ matrix.z.id }}-latest.osm.pbf";;
+            canary-islands) espejo="$F/africa/spain/canarias-latest.osm.pbf";;
+          esac
+          bajar "${{ matrix.z.url }}" $espejo
           osmium tags-filter "$f" "$FILTRO" -o red/tmp/filtrado.osm.pbf --overwrite
           rm -f "$f"
           osmium export red/tmp/filtrado.osm.pbf -f geojsonseq --geometry-types=linestring -c red/export.json -o red/zona.geojsonseq --overwrite
