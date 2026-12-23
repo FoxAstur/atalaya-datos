@@ -1,6 +1,6 @@
 {
  "Zonas de bajas emisiones": {
   "desde": "2026-12-21T23:03+00:00",
-  "ultimo": "⚠️ falló (nap.dgt.es: HTTP Error 404: Not Found); se mantienen 57"
+  "ultimo": "⚠️ falló (nap.dgt.es: HTTP Error 503: Service Unavailable); se mantienen 57"
  }
 }

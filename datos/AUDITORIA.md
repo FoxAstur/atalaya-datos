@@ -1,4 +1,4 @@
-# Auditoría 2026-12-22T21:10:23+00:00
+# Auditoría 2026-12-23T11:39:14+00:00
 
 ## Resumen
 
@@ -6,7 +6,7 @@
 - comprobados_sentido_pk: 1020
 - con_ref: 1478
 - con_rumbo: 2799
-- con_via: 3669
+- con_via: 3670
 - osm_camaras: 5669
 - osm_sin_nuestro: 159
 - tramos: 382
