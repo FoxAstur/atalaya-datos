@@ -1,24 +1,24 @@
 # Datos de Atalaya
 
-Versión: 2026-12-24T11:39:26+00:00 · Total: **5695** puntos
+Versión: 2026-12-24T20:59:41+00:00 · Total: **5694** puntos
 
 ## Fuentes
 
 - **DGT feed**: ✅ 737 (1s)
 - **DGT PDF radares**: ✅ 201 (5s)
-- **DGT PDF cámaras**: ✅ 252 (26s)
+- **DGT PDF cámaras**: ✅ 252 (7s)
 - **Cataluña (SCT)**: ✅ 230 (15s)
 - **Ayto. Madrid**: ✅ 23 (2s)
 - **Ayto. València**: ✅ 11 (0s)
-- **OpenStreetMap**: ✅ 3203 (3s)
-- **Tramos radar móvil**: ✅ 1152 (1s)
+- **OpenStreetMap**: ✅ 3202 (3s)
+- **Tramos radar móvil**: ✅ 1152 (0s)
 - **Ayto. Madrid foto-rojo y ZBE**: ✅ 454 (9s)
 - **Ayto. Málaga foto-rojo**: ✅ 9 (1s)
 - **Ayto. Salamanca**: ✅ 24 (2s)
 - **Ayto. Donostia**: ✅ 12 (1s)
 - **Ayto. Vitoria-Gasteiz (puntos de radar móvil)**: ✅ 33 (0s)
 - **Câmara Municipal de Lisboa**: ✅ 18 (0s)
-- **Ajuntament de Viladecans**: ✅ 24 (85s)
+- **Ajuntament de Viladecans**: ✅ 24 (2s)
 - **Portugal: ANSR (red SINCRO)**: ✅ 121 (1s)
 - **Ayto. Santa Cruz de Tenerife foto-rojo**: ℹ️ desde GitHub no responde; la app lo descarga en el móvil (fuentes_movil.json)
 - **Ayto. Pamplona cinemómetros**: ℹ️ desde GitHub no responde; la app lo descarga en el móvil (fuentes_movil.json)
@@ -32,7 +32,7 @@ Versión: 2026-12-24T11:39:26+00:00 · Total: **5695** puntos
 - **Zonas de bajas emisiones**: ⚠️ falló (nap.dgt.es: HTTP Error 503: Service Unavailable); se mantienen 57
 - **Situados por PK**: ✅ comprobado con 357 radares del feed (PK y coordenadas): en recta mediana 47 m, p75 93 m, p90 256 m; por la carretera mediana 34 m, p75 76 m, p90 247 m → 217 de 288 situados por PK recolocados por la carretera
 - **Zonas de radar móvil por carretera**: 1139 de 1301 que venían en línea recta siguen ya la carretera (162 sin poder trazar)
-- **Caminos de aproximación**: ✅ 3885 puntos con camino por su carretera, 352 de 386 tramos con recorrido real (35 sin vía cercana; 84s)
+- **Caminos de aproximación**: ✅ 3884 puntos con camino por su carretera, 351 de 385 tramos con recorrido real (35 sin vía cercana; 77s)
 - **Sentido por el lado de la calle**: 250 puntos de calles de doble sentido y 21 de medianas siguen en ambos sentidos. Prueba de la regla (✓ = se usa): dgt carretera 12-25 m: 15/21; dgt ciudad 12-25 m: 2/4; dgt carretera 25-41 m: 5/7; dgt carretera 4-7 m: 35/47; dgt ciudad 4-7 m: 3/3; dgt carretera 7-12 m: 39/42 ✓; dgt ciudad 7-12 m: 1/2; dgt carretera todas: 94/117; dgt ciudad todas: 6/9; dgtpdf carretera 12-25 m: 1/2; dgtpdf ciudad 12-25 m: 3/5; dgtpdf carretera 25-41 m: 1/2; dgtpdf carretera 4-7 m: 1/1; dgtpdf carretera 7-12 m: 1/2; dgtpdf ciudad 7-12 m: 1/1; dgtpdf carretera todas: 4/7; dgtpdf ciudad todas: 4/6; osm carretera 12-25 m: 3/3; osm ciudad 12-25 m: 2/2; osm ciudad 25-41 m: 0/1; osm carretera 4-7 m: 98/127; osm ciudad 4-7 m: 76/118; osm carretera 7-12 m: 59/80; osm ciudad 7-12 m: 23/32; osm carretera todas: 160/210; osm ciudad todas: 101/153; otros carretera 4-7 m: 5/6; otros carretera 7-12 m: 4/6; otros ciudad 7-12 m: 0/1; otros carretera todas: 9/12; otros ciudad todas: 0/1; sct carretera 4-7 m: 11/16; sct ciudad 4-7 m: 1/1; sct carretera 7-12 m: 4/5; sct carretera todas: 15/21; sct ciudad todas: 1/1. Pistas combinadas: limite 23/32; cruce+lado 1/2; cruce 31/40; lado+limite 8/9
 - **Copias de OSM de radares oficiales**: 66 quitadas (misma calle y sentido a menos de 450 m); sentido de la copia frente al oficial: 44/45 → heredado en 19; 8 radares del PDF de la DGT llevados a la posición de su copia de OSM
 - **Radares viejos de OSM repetidos**: 4 quitados (de OSM sin sentido, con otro radar más fiable en la misma calle y sentido a menos de 300 m; 450 m si no tiene datos; 600 m si además es de 2015 o antes): osm:n1123913886, osm:n4592386393, osm:n5744469677, osm:n7171815050
@@ -44,9 +44,9 @@ Versión: 2026-12-24T11:39:26+00:00 · Total: **5695** puntos
 - **Revisión final**: 320 afinados con su cámara de OSM (12-120 m; reparto: {'<12': 483, '12-25': 151, '25-50': 98, '50-80': 38, '80-120': 33, 'sin cámara': 109, 'dudosa': 29}); 16 movidos a su cámara de OSM (estaban a más de 150 m de su PK y OSM la tiene en él); 26 llevados a su carretera; 16 con el rumbo cruzado corregido; 12 duplicados quitados; 2 con el sentido sacado de los radares vecinos
 - **Posición aproximada (solo PK)**: 214 puntos
 - **Descartados por paso**: fusión de fuentes (mismo punto en otra fuente más fiable, < 60-300 m): 1635: com:euskadi-andoain-vitoria (comunitario), com:euskadi-egino-madrid (comunitario), com:euskadi-inicio-malmasin-can (comunitario), com:euskadi-inicio-malmasin-ss (comunitario), com:euskadi-tunel-malmasin-ss (comunitario), com:leon-2026-12-15-le-20-navatejera-4 (comunitario), com:leon-2026-12-15-le-20-navatejera-5 (comunitario), com:leon-2026-12-20-avenida-de-san-froilan-0 (comunitario), com:leon-2026-12-21-calle-san-juan-de-sahagun-1 (comunitario), com:leon-2026-12-23-avenida-de-la-facultad-de-veterinaria-0 (comunitario), com:leon-2026-12-23-avenida-de-la-facultad-de-veterinaria-1 (comunitario), com:leon-2026-12-23-avenida-de-la-facultad-de-veterinaria-2 (comunitario), com:leon-2026-12-23-avenida-de-la-facultad-de-veterinaria-3 (comunitario), com:leon-2026-12-23-calle-pendon-de-baeza-0 (comunitario), com:leon-2026-12-23-calle-riosol-0 (comunitario), com:leon-2026-12-23-calle-riosol-1 (comunitario), com:murcia-2026-10-05-senda-de-granada-espinardo-3 (comunitario), com:murcia-2026-10-19-avenida-juan-carlos-i-santa-mar-a-de-gracia-2 (comunitario), com:murcia-2026-12-07-avenida-miguel-ngel-blanco-santiago-el-mayor-0 (comunitario), com:sct_remolc-AP-7-129.5-2 (comunitario), com:sct_remolc-AP-7-83.95 (comunitario), dgt:GUID_CABINACINEMOMETRO_120193 (DGT), dgt:GUID_CABINACINEMOMETRO_120282 (DGT), dgt:GUID_CABINACINEMOMETRO_120283 (DGT), dgt:GUID_CABINACINEMOMETRO_120286 (DGT), dgt:GUID_CABINACINEMOMETRO_120301 (DGT), dgt:GUID_CABINACINEMOMETRO_120316 (DGT), dgt:GUID_CABINACINEMOMETRO_120336 (DGT), dgt:GUID_CABINACINEMOMETRO_120474 (DGT), dgt:GUID_CABINACINEMOMETRO_120476 (DGT), dgt:GUID_CABINACINEMOMETRO_120559 (DGT), dgt:GUID_CABINACINEMOMETRO_160988 (DGT), dgt:GUID_CABINACINEMOMETRO_160989 (DGT), dgt:GUID_CABINACINEMOMETRO_161529 (DGT), dgt:GUID_CABINACINEMOMETRO_163710 (DGT), dgt:GUID_CABINACINEMOMETRO_165204 (DGT), dgt:GUID_CABINACINEMOMETRO_165889 (DGT), dgt:GUID_CABINACINEMOMETRO_165891 (DGT), dgt:GUID_CABINACINEMOMETRO_165893 (DGT), dgt:GUID_CABINACINEMOMETRO_169363 (DGT), dgt:GUID_CABINACINEMOMETRO_169365 (DGT), dgt:GUID_CABINACINEMOMETRO_169367 (DGT), dgt:GUID_CABINACINEMOMETRO_169368 (DGT), dgt:GUID_CABINACINEMOMETRO_169369 (DGT), dgt:GUID_CABINACINEMOMETRO_174090 (DGT), dgtpdf:F:A-6:7.75:D (PDF DGT), dgtpdf:F:A-7:568.028:D (PDF DGT), dgtpdf:F:MU-32:13.1:D (PDF DGT), dgtpdf:F:SE-30:11.114:D (PDF DGT), dgtpdf:T:TF-5:20.66:D (PDF DGT), lis:38.71656,-9.17549 (Lisboa), lis:38.74824,-9.12052 (Lisboa), mad:40.41664,-3.65930 (Madrid), mad:40.42619,-3.66006 (Madrid), mad:40.46715,-3.71445 (Madrid), mad:40.47934,-3.67429 (Madrid), madzbe:40.3486,-3.7040 (Madrid 2), madzbe:40.3621,-3.6938 (Madrid 2), madzbe:40.3662,-3.6048 (Madrid 2), madzbe:40.3662,-3.6049 (Madrid 2) … | correcciones, caducados y situados en otra provincia: 310: com:donostia_movil-2026-12-07-avenida-de-ategorrieta-0 (comunitario), com:donostia_movil-2026-12-07-avenida-de-ategorrieta-1 (comunitario), com:donostia_movil-2026-12-07-avenida-de-ategorrieta-2 (comunitario), com:donostia_movil-2026-12-07-paseo-de-mons-0 (comunitario), com:donostia_movil-2026-12-07-paseo-de-mons-1 (comunitario), com:donostia_movil-2026-12-07-paseo-de-mons-2 (comunitario), com:donostia_movil-2026-12-07-paseo-del-urumea-0 (comunitario), com:donostia_movil-2026-12-07-paseo-del-urumea-1 (comunitario), com:donostia_movil-2026-12-07-paseo-federico-garcia-lorca-0 (comunitario), com:donostia_movil-2026-12-07-paseo-federico-garcia-lorca-1 (comunitario), com:donostia_movil-2026-12-08-calle-miracruz-0 (comunitario), com:donostia_movil-2026-12-08-calle-miracruz-1 (comunitario), com:donostia_movil-2026-12-08-calle-peruene-0 (comunitario), com:donostia_movil-2026-12-08-paseo-de-otxoki-0 (comunitario), com:donostia_movil-2026-12-08-paseo-de-otxoki-1 (comunitario), com:donostia_movil-2026-12-08-paseo-de-otxoki-2 (comunitario), com:donostia_movil-2026-12-08-paseo-doctor-begiristain-0 (comunitario), com:donostia_movil-2026-12-08-paseo-doctor-begiristain-1 (comunitario), com:donostia_movil-2026-12-08-paseo-doctor-begiristain-2 (comunitario), com:donostia_movil-2026-12-08-paseo-doctor-begiristain-3 (comunitario), com:donostia_movil-2026-12-08-paseo-izostegi-0 (comunitario), com:donostia_movil-2026-12-08-paseo-izostegi-1 (comunitario), com:donostia_movil-2026-12-08-paseo-zorroaga-0 (comunitario), com:donostia_movil-2026-12-08-paseo-zorroaga-1 (comunitario), com:leon-2026-10-07-avenida-principe-de-asturias-0 (comunitario), com:leon-2026-10-07-calle-fraga-iribarne-0 (comunitario), com:leon-2026-10-07-calle-fraga-iribarne-1 (comunitario), com:leon-2026-10-07-calle-fraga-iribarne-2 (comunitario), com:leon-2026-10-14-le-20-la-granja-0 (comunitario), com:leon-2026-10-14-le-20-la-granja-1 (comunitario), com:leon-2026-10-14-le-20-la-granja-2 (comunitario), com:leon-2026-10-14-le-20-la-granja-3 (comunitario), com:leon-2026-10-14-le-20-la-granja-4 (comunitario), com:leon-2026-10-14-le-20-la-granja-5 (comunitario), com:leon-2026-10-14-le-20-la-granja-6 (comunitario), com:leon-2026-12-04-avenida-republica-argentina-0 (comunitario), com:leon-2026-12-04-avenida-republica-argentina-1 (comunitario), com:leon-2026-12-05-avenida-la-lastra-0 (comunitario), com:leon-2026-12-05-avenida-la-lastra-1 (comunitario), com:leon-2026-12-05-avenida-la-lastra-2 (comunitario), com:leon-2026-12-05-avenida-la-lastra-3 (comunitario), com:leon-2026-12-05-avenida-la-lastra-4 (comunitario), com:leon-2026-12-06-paseo-de-quintanilla-0 (comunitario), com:leon-2026-12-06-paseo-de-quintanilla-1 (comunitario), com:leon-2026-12-08-calle-principal-oteruelo-0 (comunitario), com:leon-2026-12-11-avenida-mariano-andres-0 (comunitario), com:leon-2026-12-11-avenida-mariano-andres-1 (comunitario), com:leon-2026-12-11-avenida-mariano-andres-2 (comunitario), com:leon-2026-12-11-avenida-mariano-andres-3 (comunitario), com:leon-2026-12-11-avenida-mariano-andres-4 (comunitario), com:leon-2026-12-12-calle-santo-tirso-0 (comunitario), com:leon-2026-12-12-calle-santo-tirso-1 (comunitario), com:leon-2026-12-13-calle-la-serna-0 (comunitario), com:leon-2026-12-13-calle-la-serna-1 (comunitario), com:leon-2026-12-13-calle-la-serna-2 (comunitario), com:leon-2026-12-13-calle-la-serna-3 (comunitario), com:leon-2026-12-15-avenida-doctor-fleming-0 (comunitario), com:leon-2026-12-15-avenida-doctor-fleming-1 (comunitario), com:leon-2026-12-15-avenida-doctor-fleming-2 (comunitario), com:leon-2026-12-15-avenida-doctor-fleming-3 (comunitario) … | copias de OSM de radares oficiales (misma calle y sentido, < 450 m): 66: osm:n10182984432 (OSM), osm:n1039703176 (OSM), osm:n10635057610 (OSM), osm:n10889039647 (OSM), osm:n11223504298 (OSM), osm:n1140674451 (OSM), osm:n12380371853 (OSM), osm:n12640711390 (OSM), osm:n12670697283 (OSM), osm:n12697311017 (OSM), osm:n12839568988 (OSM), osm:n13162470760 (OSM), osm:n13287299934 (OSM), osm:n13363143074 (OSM), osm:n13375582777 (OSM), osm:n13378056778 (OSM), osm:n13381607998 (OSM), osm:n13504941198 (OSM), osm:n13514069079 (OSM), osm:n13524206072b (OSM), osm:n13593596480 (OSM), osm:n13620008764 (OSM), osm:n14192164590 (OSM), osm:n1760285628 (OSM), osm:n21473125 (OSM), osm:n2334938812 (OSM), osm:n2334938925b (OSM), osm:n2378266572 (OSM), osm:n2378266977 (OSM), osm:n290930221 (OSM), osm:n3202405846 (OSM), osm:n3368363707 (OSM), osm:n3398522973 (OSM), osm:n3580983610 (OSM), osm:n3714381772 (OSM), osm:n393808999 (OSM), osm:n4139225820 (OSM), osm:n4587398829 (OSM), osm:n4838340298 (OSM), osm:n4913375355 (OSM), osm:n5761837916 (OSM), osm:n6680005633 (OSM), osm:n6926374946 (OSM), osm:n7024118307 (OSM), osm:n7157495257 (OSM), osm:n7541702987 (OSM), osm:n8974875727 (OSM), osm:n8974875728 (OSM), osm:n9015262314 (OSM), osm:n914385003 (OSM), osm:n9212434658 (OSM), osm:n9238909853 (OSM), osm:n992000728 (OSM), osm:n992000927 (OSM), osm:n992001543 (OSM), osm:n992001615 (OSM), osm:n992001915 (OSM), osm:n992003532 (OSM), osm:n992004415 (OSM), osm:n992004682 (OSM) … | unir tramos (cámara de entrada o salida de un tramo): 18: ansr:A29:47.3:N (ANSR), ansr:A3:38.1:S (ANSR), dgt:GUID_CABINACINEMOMETRO_120674 (DGT), dgt:GUID_CABINACINEMOMETRO_165910 (DGT), dgt:GUID_CABINACINEMOMETRO_165911 (DGT), dgt:GUID_CABINACINEMOMETRO_169359 (DGT), dgt:GUID_CABINACINEMOMETRO_175020 (DGT), dgtpdf:T:A-397:28.02:D (PDF DGT), osm:n2378266603 (OSM), osm:r13040121 (OSM), osm:r17488225 (OSM), osm:r17488226 (OSM), vdc:23 (Viladecans), vdc:24 (Viladecans), vdc:25 (Viladecans), vdc:26 (Viladecans), vdc:27 (Viladecans), vdc:28 (Viladecans) | unir tramos tras orientarlos: 15: dgtpdf:T:CL-615:1.706:D (PDF DGT), dgtpdf:T:CL-615:34.61:C (PDF DGT), dgtpdf:T:TF-5:22.44:C (PDF DGT), osm:r15974337 (OSM), osm:r16567705 (OSM), osm:r17135243 (OSM), osm:r1907383 (OSM), osm:r19366197 (OSM), osm:r19947241 (OSM), osm:r20142909 (OSM), osm:r20171243 (OSM), osm:r20181703 (OSM), osm:r20183369 (OSM), osm:r7431334 (OSM), osm:r8812728 (OSM) | revisión final (duplicados) y comprobados: 12: dgt:GUID_CABINACINEMOMETRO_169360 (DGT), dgt:GUID_CABINACINEMOMETRO_169362 (DGT), dgt:GUID_CABINACINEMOMETRO_169364 (DGT), dgt:GUID_CABINACINEMOMETRO_169366 (DGT), osm:n13070637359b (OSM), osm:n13311195241b (OSM), osm:n13512708762 (OSM), osm:n4587378949 (OSM), osm:n7655766543 (OSM), osm:n806985872 (OSM), osm:n992001271 (OSM), vdc:2 (Viladecans) | radares viejos de OSM repetidos: 4: osm:n1123913886 (OSM), osm:n4592386393 (OSM), osm:n5744469677 (OSM), osm:n7171815050 (OSM)
-- **Ministerio: tramos de concentración de accidentes**: ✅ 109 (22s); trazados por la carretera 419 de 528
+- **Ministerio: tramos de concentración de accidentes**: ✅ 109 (23s); trazados por la carretera 419 de 528
 - **Tramos con muchos accidentes (autonómicas y provinciales, microdatos DGT)**: ✅ 425 (0s)
-- **Tramos de OSM comprobados**: 368 de 368 salen en su sentido
+- **Tramos de OSM comprobados**: 367 de 367 salen en su sentido
 
 ## Por comunidad
 
@@ -54,7 +54,7 @@ Versión: 2026-12-24T11:39:26+00:00 · Total: **5695** puntos
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Andalucía | 301 | 50 | 24 | 0 | 65 | 231 | 65 |
 | Aragón | 95 | 5 | 0 | 0 | 17 | 106 | 1 |
-| Canarias | 51 | 16 | 2 | 0 | 0 | 68 | 90 |
+| Canarias | 51 | 15 | 2 | 0 | 0 | 68 | 90 |
 | Cantabria | 16 | 4 | 2 | 0 | 3 | 27 | 3 |
 | Castilla y León | 217 | 56 | 34 | 0 | 32 | 287 | 3 |
 | Castilla-La Mancha | 100 | 24 | 12 | 1 | 33 | 150 | 1 |
@@ -78,7 +78,7 @@ Zonas de bajas emisiones: **57**
 
 ## Por fuente
 
-- OSM: 1697
+- OSM: 1696
 - DGT_TRAMOS_MOVIL: 1306
 - DGT: 1145
 - AYUNTAMIENTO: 457
@@ -170,10 +170,10 @@ Ministerio: tramos de concentración de accidentes: 109 puntos
   CartoCiudad: 1877 hitos necesarios, 0 por consultar
   accidentes: 461 tramos, 425 situados, 36 sin poder situar
 Tramos con muchos accidentes (autonómicas y provinciales, microdatos DGT): 425 puntos
-  zonas: red cargada (502699 vías) para 528 zonas en 39s
+  zonas: red cargada (502699 vías) para 528 zonas en 38s
 tramos de OSM sin cubrir: []
 ```
 
 ## Auditoría automática
 
-⚠️ rumbo_cruzado: 4 (por encima de lo normal). 160 avisos (32 graves) en 3670 radares y cámaras; pk_lejos 48, sin_su_carretera 39, tramo_raro 26, duplicado 20, fuera_de_via 12, camino_incoherente 5, rumbo_cruzado 4, sentido_dudoso 3, salida_otra_via 2, salida_fuera_de_via 1. Detalle en AUDITORIA.md
+⚠️ rumbo_cruzado: 4 (por encima de lo normal). 159 avisos (32 graves) en 3669 radares y cámaras; pk_lejos 48, sin_su_carretera 39, tramo_raro 26, duplicado 19, fuera_de_via 12, camino_incoherente 5, rumbo_cruzado 4, sentido_dudoso 3, salida_otra_via 2, salida_fuera_de_via 1. Detalle en AUDITORIA.md
