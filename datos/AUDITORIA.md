@@ -1,12 +1,12 @@
-# Auditoría 2026-12-24T20:59:41+00:00
+# Auditoría 2026-12-25T11:48:46+00:00
 
 ## Resumen
 
 - comprobados_pk: 1236
 - comprobados_sentido_pk: 1020
-- con_ref: 1478
-- con_rumbo: 2799
-- con_via: 3669
+- con_ref: 1476
+- con_rumbo: 2800
+- con_via: 3670
 - osm_camaras: 5669
 - osm_sin_nuestro: 159
 - tramos: 381
@@ -122,7 +122,7 @@
 - [1] `dgt:GUID_CVM_164997` (DGT feed; CL-615 PK 1.706 Creciente) 42.03780,-4.55960: extremos a 31.9 km
 - [1] `osm:r21440002` (OpenStreetMap; None PK None ) 42.27297,2.95509: entrada y salida a 72 m
 - [1] `osm:r21440003` (OpenStreetMap; None PK None ) 42.27349,2.95458: entrada y salida a 72 m
-- [2] `slmt:0` (Ayto. Salamanca; None PK None ) 40.95487,-5.69109: longitud 367 m con los extremos a 424 m en recta
+- [2] `slmt:0` (Ayto. Salamanca; None PK None ) 40.95487,-5.69109: longitud 363 m con los extremos a 424 m en recta
 - [2] `slmt:1` (Ayto. Salamanca; None PK None ) 40.96530,-5.68286: longitud 615 m con los extremos a 642 m en recta
 - [2] `dgtpdf:T:A-370:8.4:D` (DGT PDF radares; A-370 PK 9.471 Decreciente) 37.17270,-1.83158: longitud 1115 m con los extremos a 1166 m en recta
 - [2] `dgtpdf:T:AS-19:3.55:D` (DGT PDF radares; AS-19 PK 4.58 Decreciente) 43.55530,-5.73912: longitud 1030 m con los extremos a 1400 m en recta
