@@ -40,7 +40,7 @@ jobs:
               echo "Precios publicados hace $horas h"
               # (un correo al día como mucho, en la vuelta de las 9 UTC: si no, llegaba uno cada 3 horas)
             if [ $horas -gt 48 ]; then
-              if [ "$(date -u +%H)" = "09" ]; then echo "::error::El Ministerio lleva $horas h sin dar precios (su servicio da error 503)"; exit 1; fi
+              if [ "$(date -u +%H)" = "09" ]; then echo "::error::El Ministerio lleva $horas h sin dar precios (no contesta a los servidores de GitHub; el móvil se los pide directamente)"; exit 1; fi
               echo "::warning::El Ministerio lleva $horas h sin dar precios"
             fi
             fi

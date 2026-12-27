@@ -13,7 +13,8 @@ import sys
 import time
 import urllib.request
 
-URL = "https://sedeaplicaciones.minetur.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/"
+# (hasta diciembre de 2026 estaba en sedeaplicaciones.minetur.gob.es, que ahora da siempre 503)
+URL = "https://energia.serviciosmin.gob.es/ServiciosRESTCarburantes/PreciosCarburantes/EstacionesTerrestres/"
 CAMPOS = ["Precio Gasolina 95 E5", "Precio Gasolina 98 E5", "Precio Gasoleo A", "Precio Gasoleo Premium",
           "Precio Gases licuados del petróleo"]
 
