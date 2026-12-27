@@ -1,4 +1,4 @@
-# Auditoría 2026-12-27T11:21:50+00:00
+# Auditoría 2026-12-27T20:10:07+00:00
 
 ## Resumen
 
@@ -6,9 +6,9 @@
 - comprobados_sentido_pk: 1020
 - con_ref: 1478
 - con_rumbo: 2799
-- con_via: 3669
+- con_via: 3656
 - osm_camaras: 5669
-- osm_sin_nuestro: 159
+- osm_sin_nuestro: 175
 - tramos: 381
 
 | Tipo | Hallazgos | Graves |
@@ -218,6 +218,7 @@
 - `osm:n29095584` 37.67274,-1.70781 2023-12-18 {'direction': '21', 'highway': 'speed_camera', 'maxspeed': '80', 'note': 'F100 XABI A-7 Km 593.28 Lorca DIR Valencia CL'}
 - `osm:n254625152` 41.55857,2.18565 2025-09-09 {'highway': 'speed_camera', 'maxspeed': '90', 'note': 'radar tram'}
 - `osm:n393808999` 41.53827,0.45759 2025-05-15 {'highway': 'speed_camera', 'maxspeed': '120', 'note': 'F120 K2o- A-2 Km 445.3 Soses DIR Lleida CLAV'}
+- `osm:n663381775` 43.54180,-6.96492 2013-04-07 {'highway': 'speed_camera'}
 - `osm:n992000728` 42.19292,2.51600 2025-10-06 {'description': 'F100 MAXA A-26 Km 82.6 Olot DIR Ripoll CL', 'direction': '260', 'highway': 'speed_camera', 'maxspeed': '100'}
 - `osm:n992001245` 37.35607,-6.00163 2023-12-18 {'highway': 'speed_camera', 'maxspeed': '60', 'note': 'F060 VTS SE-30 Km 11.91 Puente V Centenario DIR Cádiz CL'}
 - `osm:n992001543` 41.53980,1.85767 2025-10-06 {'description': 'F120 CARK A-2 Km 579.1 Esparreguera DIR BCN Speedcurb CL', 'direction': '144', 'highway': 'speed_camera', 'maxspeed': '100'}
@@ -289,15 +290,30 @@
 - `osm:n14169137330` 37.33157,-5.84046 2026-09-10 {'direction': '280', 'highway': 'speed_camera', 'maxspeed': '30'}
 - `osm:n14367109504` 38.34068,-0.57628 2026-11-11 {'highway': 'speed_camera', 'maxspeed': '120'}
 - `osm:n14413579024` 37.32279,-5.98412 2026-11-24 {'direction': '325', 'highway': 'speed_camera', 'maxspeed': '100'}
+- `osm:n264335241` 41.84250,-8.78153 2017-01-09 {'highway': 'speed_camera', 'maxspeed': '100', 'name': 'Radar Móvel (ocasional)'}
+- `osm:n264335334` 41.87490,-8.78504 2024-08-24 {'highway': 'speed_camera', 'maxspeed': '100', 'name': 'Radar Móvel (ocasional)'}
+- `osm:n264337457` 41.82320,-8.79591 2019-03-15 {'highway': 'speed_camera', 'name': 'Radar móvel (ocasional)'}
+- `osm:n264337800` 41.74223,-8.79530 2019-04-13 {'highway': 'speed_camera', 'maxspeed': '100', 'name': 'Radar Móvel (ocasional)'}
+- `osm:n264340623` 41.78023,-8.64685 2014-08-07 {'highway': 'speed_camera', 'maxspeed': '120'}
+- `osm:n264341821` 41.78021,-8.64719 2014-08-07 {'highway': 'speed_camera', 'maxspeed': '120'}
 - `osm:n269389951` 41.07698,-8.57783 2023-12-02 {'direction': 'forward', 'highway': 'speed_camera'}
 - `osm:n3714381772` 41.19705,-8.58875 2019-10-30 {'highway': 'speed_camera', 'maxspeed': '120'}
 - `osm:n3895341424` 41.58294,-8.43549 2015-12-16 {'highway': 'speed_camera', 'name': 'Radar Móvel (ocasional)'}
+- `osm:n3928335805` 41.91075,-8.78970 2016-03-22 {'highway': 'speed_camera', 'name': 'Radar Móvel (ocasional)'}
 - `osm:n4139225820` 38.74338,-9.18249 2025-12-12 {'direction': 'forward', 'highway': 'speed_camera', 'maxspeed': '80', 'note': 'F080387442', 'ref': 'PT_FIXO 80'}
 - `osm:n4466380112` 39.40124,-9.14677 2020-05-25 {'direction': 'backward', 'highway': 'speed_camera', 'maxspeed': '50'}
 - `osm:n4592386393` 38.75393,-9.20888 2025-12-12 {'highway': 'speed_camera', 'maxspeed': '70', 'note': 'F070390463', 'ref': 'PT_FIXO 70'}
 - `osm:n4698880956` 41.65974,-8.78161 2017-02-22 {'highway': 'speed_camera', 'name': 'Radar móvel (ocasional)'}
 - `osm:n4929212006` 41.58776,-8.43695 2017-06-21 {'highway': 'speed_camera', 'name': 'Radar móvel (ocasional)'}
+- `osm:n4951074009` 41.77849,-8.78605 2017-07-04 {'highway': 'speed_camera', 'maxspeed': '120'}
+- `osm:n4951074010` 41.77857,-8.78599 2017-07-04 {'highway': 'speed_camera', 'maxspeed': '120'}
+- `osm:n4951087394` 41.74549,-8.79936 2019-04-13 {'highway': 'speed_camera', 'maxspeed': '120'}
+- `osm:n4951087395` 41.74553,-8.79924 2017-07-04 {'highway': 'speed_camera', 'maxspeed': '120'}
 - `osm:n5173046493` 41.57064,-8.42537 2017-10-17 {'highway': 'speed_camera', 'name': 'Radar Móvel (ocasional)'}
+- `osm:n5431530821` 39.59511,-9.06701 2018-02-23 {'highway': 'speed_camera'}
+- `osm:n5431530822` 39.58779,-9.07092 2018-02-23 {'highway': 'speed_camera'}
+- `osm:n5431539851` 39.58098,-9.07255 2022-04-10 {'direction': '-170', 'highway': 'speed_camera'}
+- `osm:n5431539852` 39.58614,-9.07093 2018-05-18 {'direction': '360', 'highway': 'speed_camera'}
 - `osm:n5435143127` 37.97168,-8.82383 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26'}
 - `osm:n5435143128` 37.97356,-8.81231 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26'}
 - `osm:n5435143130` 37.97924,-8.79736 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26'}
