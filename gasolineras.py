@@ -38,16 +38,16 @@ def coord(s):
 def bajar():
     ultimo = None
     # El servidor del Ministerio corta a veces la conexión («Connection reset by peer») durante un rato: se insiste
-    # unos 10 minutos con esperas crecientes
-    for intento in range(6):
+    # un par de veces. (La dirección nueva no contesta a los servidores de GitHub: el móvil los pide directamente)
+    for intento in range(3):
         try:
             req = urllib.request.Request(URL, headers={"Accept": "application/json", "User-Agent": "atalaya-datos (github.com/FoxAstur)"})
-            with urllib.request.urlopen(req, timeout=180) as r:
+            with urllib.request.urlopen(req, timeout=45) as r:
                 return json.loads(r.read().decode("utf-8"))
         except Exception as e:  # noqa: BLE001
             ultimo = e
             print(f"intento {intento + 1}: {e}", flush=True)
-            if intento < 5:
+            if intento < 2:
                 time.sleep(30 * (intento + 1))
     raise ConnectionError(f"Ministerio: {ultimo}")
 
