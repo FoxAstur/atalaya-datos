@@ -1,27 +1,28 @@
-# Auditoría 2026-12-27T20:10:07+00:00
+# Auditoría 2026-12-28T13:30:39+00:00
 
 ## Resumen
 
-- comprobados_pk: 1236
-- comprobados_sentido_pk: 1020
-- con_ref: 1478
-- con_rumbo: 2799
-- con_via: 3656
-- osm_camaras: 5669
-- osm_sin_nuestro: 175
-- tramos: 381
+- comprobados_pk: 1223
+- comprobados_sentido_pk: 1007
+- con_ref: 1466
+- con_rumbo: 2800
+- con_via: 3666
+- osm_camaras: 5787
+- osm_sin_nuestro: 103
+- tramos: 376
 
 | Tipo | Hallazgos | Graves |
 |---|---:|---:|
 | pk_lejos | 48 | 22 |
 | sin_su_carretera | 39 | 0 |
-| tramo_raro | 26 | 3 |
-| duplicado | 19 | 0 |
+| tramo_raro | 24 | 3 |
+| duplicado | 18 | 0 |
 | fuera_de_via | 12 | 7 |
-| camino_incoherente | 5 | 0 |
-| rumbo_cruzado | 4 | 0 |
-| sentido_dudoso | 3 | 0 |
+| camino_incoherente | 4 | 0 |
+| rumbo_cruzado | 3 | 0 |
 | salida_otra_via | 2 | 0 |
+| sentido_dudoso | 2 | 0 |
+| contra_direccion | 1 | 1 |
 | salida_fuera_de_via | 1 | 0 |
 
 ## pk_lejos
@@ -133,8 +134,6 @@
 - [2] `dgt:GUID_CVM_163340` (DGT feed; A-7 PK 634.615 Creciente) 37.67964,-1.71095: longitud 923 m con los extremos a 990 m en recta
 - [2] `dgt:GUID_CVM_163929` (DGT feed; RM-603 PK 2.65 Creciente) 37.93966,-1.17588: longitud 1261 m con los extremos a 1311 m en recta
 - [2] `dgt:GUID_CVM_164265` (DGT feed; RM-603 PK 1.4 Decreciente) 37.93577,-1.18999: longitud 1266 m con los extremos a 1311 m en recta
-- [2] `dgt:GUID_CVM_164997` (DGT feed; CL-615 PK 1.706 Creciente) 42.03780,-4.55960: longitud 23136 m con los extremos a 31861 m en recta
-- [2] `dgt:GUID_CVM_165001` (DGT feed; CL-613 PK 15.41 Decreciente) 42.21500,-4.84790: longitud 3487 m con los extremos a 16579 m en recta
 - [2] `osm:r17026473` (OpenStreetMap; None PK None ) 40.95498,-5.68599: longitud 351 m con los extremos a 386 m en recta
 - [2] `osm:r18345241` (OpenStreetMap; None PK None ) 41.41380,2.16660: longitud 1250 m con los extremos a 1295 m en recta
 - [2] `osm:r20344505` (OpenStreetMap; None PK None ) 41.29988,2.03448: longitud 712 m con los extremos a 766 m en recta
@@ -149,7 +148,6 @@
 ## duplicado
 
 - [2] `mad:40.40724,-3.74575` (Ayto. Madrid; A-5 PK 5+750, SENTIDO SALIDA PK None Salida) 40.40724,-3.74575: a 34 m de mad:40.40745,-3.74545 (Ayto. Madrid, rumbo 248.0)
-- [2] `dgtpdf:F:N-611:194.33:D` (DGT PDF radares; N-611 PK 194.33 Decreciente) 43.40495,-3.97483: a 28 m de osm:n13526606233b (OpenStreetMap, rumbo 251.0)
 - [2] `dgtpdf:T:SA-20:92.436:C` (DGT PDF radares; SA-20 PK 91.961 Creciente) 40.94246,-5.64202: a 47 m de osm:r19471412 (OpenStreetMap, rumbo None)
 - [2] `dgt:GUID_CVM_165308` (DGT feed; TF-5 PK 20.66 Creciente) 28.47274,-16.42682: a 8 m de osm:n992000673 (OpenStreetMap, rumbo 277.7)
 - [2] `osm:n4756348598` (OpenStreetMap; None PK None ) 39.98485,-0.03705: a 30 m de osm:n8119271103 (OpenStreetMap, rumbo None)
@@ -186,7 +184,6 @@
 ## camino_incoherente
 
 - [2] `dgteq:N-351:6.8:C:cintur` (DGT PDF cámaras; N-351 PK 6.8 Creciente) 36.15754,-5.35226: 3 camino(s) de aproximación que no acaban en el punto o llegan con otro rumbo
-- [2] `dgt:GUID_CABINACINEMOMETRO_165908` (DGT feed; N-320 PK 259.332 Creciente) 40.57446,-3.05186: 1 camino(s) de aproximación que no acaban en el punto o llegan con otro rumbo
 - [2] `osm:n2378266833` (OpenStreetMap; None PK None ) 41.53422,2.21058: 1 camino(s) de aproximación que no acaban en el punto o llegan con otro rumbo
 - [2] `osm:n2378267261` (OpenStreetMap; None PK None ) 43.21176,-8.69152: 5 camino(s) de aproximación que no acaban en el punto o llegan con otro rumbo
 - [2] `osm:n8376349411` (OpenStreetMap; None PK None ) 41.62987,2.16581: 2 camino(s) de aproximación que no acaban en el punto o llegan con otro rumbo
@@ -196,18 +193,20 @@
 - [2] `man:vinalesa-stop` (Ayuntamiento / prensa (situada a mano); Carrer Major PK None ) 39.53868,-0.36975: rumbo 18° y las vías a menos de 30 m van a [88, 90, 91, 94, 95]° (o su opuesto)
 - [2] `sct:40.73027,0.59360` (Cataluña (SCT); N-340 PK 1084.318 ) 40.73136,0.59085: rumbo 56° y las vías a menos de 30 m van a [2, 178]° (o su opuesto)
 - [2] `dgt:GUID_CABINACINEMOMETRO_120601` (DGT feed; CV-91 PK 18.888 Decreciente) 38.09746,-0.72200: rumbo 340° y las vías a menos de 30 m van a [102, 106, 109]° (o su opuesto)
-- [2] `dgt:GUID_CABINACINEMOMETRO_165908` (DGT feed; N-320 PK 259.332 Creciente) 40.57446,-3.05186: rumbo 287° y las vías a menos de 30 m van a [31]° (o su opuesto)
-
-## sentido_dudoso
-
-- [3] `dgt:GUID_CABINACINEMOMETRO_120025` (DGT feed; N-234 PK 75.808 Decreciente) 40.12388,-0.76951: «Decreciente» va hacia 117° y el rumbo es 189°
-- [3] `dgt:GUID_CABINACINEMOMETRO_165670` (DGT feed; AC-862 PK 37.6 Creciente) 43.64023,-7.92840: «Creciente» va hacia 84° y el rumbo es 154°
-- [3] `dgt:GUID_CABINACINEMOMETRO_165908` (DGT feed; N-320 PK 259.332 Creciente) 40.57446,-3.05186: «Creciente» va hacia 27° y el rumbo es 287°
 
 ## salida_otra_via
 
 - [2] `dgtpdf:T:AS-19:3.55:D` (DGT PDF radares; AS-19 PK 4.58 Decreciente) 43.55530,-5.73912: la salida no está sobre la AS-19
 - [2] `ansr:EN261:97.06:A` (Portugal: ANSR (red SINCRO); EN261 PK 97.06 Ambos) 37.88866,-8.20341: la salida no está sobre la EN261
+
+## sentido_dudoso
+
+- [3] `dgt:GUID_CABINACINEMOMETRO_120025` (DGT feed; N-234 PK 75.808 Decreciente) 40.12388,-0.76951: «Decreciente» va hacia 117° y el rumbo es 189°
+- [3] `dgt:GUID_CABINACINEMOMETRO_165670` (DGT feed; AC-862 PK 37.6 Creciente) 43.64023,-7.92840: «Creciente» va hacia 84° y el rumbo es 154°
+
+## contra_direccion
+
+- [1] `dgt:GUID_CABINACINEMOMETRO_120569` (DGT feed; V-30 PK 8.772 Decreciente) 39.46902,-0.42085: rumbo 151° contra el único sentido de V30 (a 5 m) y ninguna calzada a favor a menos de 60 m
 
 ## salida_fuera_de_via
 
@@ -218,9 +217,7 @@
 - `osm:n29095584` 37.67274,-1.70781 2023-12-18 {'direction': '21', 'highway': 'speed_camera', 'maxspeed': '80', 'note': 'F100 XABI A-7 Km 593.28 Lorca DIR Valencia CL'}
 - `osm:n254625152` 41.55857,2.18565 2025-09-09 {'highway': 'speed_camera', 'maxspeed': '90', 'note': 'radar tram'}
 - `osm:n393808999` 41.53827,0.45759 2025-05-15 {'highway': 'speed_camera', 'maxspeed': '120', 'note': 'F120 K2o- A-2 Km 445.3 Soses DIR Lleida CLAV'}
-- `osm:n663381775` 43.54180,-6.96492 2013-04-07 {'highway': 'speed_camera'}
 - `osm:n992000728` 42.19292,2.51600 2025-10-06 {'description': 'F100 MAXA A-26 Km 82.6 Olot DIR Ripoll CL', 'direction': '260', 'highway': 'speed_camera', 'maxspeed': '100'}
-- `osm:n992001245` 37.35607,-6.00163 2023-12-18 {'highway': 'speed_camera', 'maxspeed': '60', 'note': 'F060 VTS SE-30 Km 11.91 Puente V Centenario DIR Cádiz CL'}
 - `osm:n992001543` 41.53980,1.85767 2025-10-06 {'description': 'F120 CARK A-2 Km 579.1 Esparreguera DIR BCN Speedcurb CL', 'direction': '144', 'highway': 'speed_camera', 'maxspeed': '100'}
 - `osm:n992003744` 40.73025,0.59370 2025-10-08 {'description': 'F100 MONT N-340 Km 1084.32 Amposta DIR Tarragona CL', 'highway': 'speed_camera', 'maxspeed': '90'}
 - `osm:n992004415` 43.31052,-1.95068 2026-04-27 {'direction': '100', 'highway': 'speed_camera', 'maxspeed': '50', 'note': 'F050 GOVI San Sebastión Paseo Otxoki DIR Garbera CL'}
@@ -244,7 +241,6 @@
 - `osm:n3901483333` 42.45540,1.94235 2020-09-17 {'enforcement': 'maxspeed', 'highway': 'speed_camera'}
 - `osm:n4587398829` 41.31477,1.18087 2025-10-09 {'direction': '300', 'highway': 'speed_camera', 'maxspeed': '60'}
 - `osm:n4838340298` 42.25140,-8.68574 2025-10-02 {'direction': '20', 'highway': 'speed_camera', 'maxspeed': '100'}
-- `osm:n4939075918` 40.36136,-3.68846 2025-12-18 {'highway': 'speed_camera'}
 - `osm:n4958102690` 41.52368,2.16454 2025-09-09 {'highway': 'speed_camera', 'maxspeed': '120'}
 - `osm:n5744469677` 41.61139,0.62359 2022-01-30 {'highway': 'speed_camera', 'maxspeed': '50'}
 - `osm:n6926374946` 36.54663,-4.66933 2023-05-08 {'direction': '90', 'highway': 'speed_camera', 'maxspeed': '50'}
@@ -275,8 +271,6 @@
 - `osm:n11084641830` 41.53106,2.09226 2023-08-02 {'highway': 'speed_camera'}
 - `osm:n11084641839` 41.59265,2.18565 2025-09-09 {'highway': 'speed_camera', 'maxspeed': '90', 'note': 'radar tram'}
 - `osm:n12029827822` 41.42534,2.00122 2026-03-08 {'direction': '-20', 'highway': 'speed_camera', 'maxspeed': '100'}
-- `osm:n12500315973` 36.73262,-4.55861 2025-01-14 {'highway': 'speed_camera'}
-- `osm:n12529219453` 36.73153,-4.55134 2025-01-24 {'description': 'En ambos sentidos.', 'highway': 'speed_camera', 'maxspeed': '50'}
 - `osm:n12839568988` 42.16968,1.31840 2026-03-17 {'direction': '10', 'highway': 'speed_camera', 'maxspeed': '90'}
 - `osm:n13438685208` 42.27821,2.97601 2026-01-07 {'highway': 'speed_camera', 'maxspeed': '80'}
 - `osm:n13450183821` 38.25226,-0.76453 2026-01-19 {'highway': 'speed_camera', 'maxspeed': '120'}
@@ -285,64 +279,17 @@
 - `osm:n13610015792` 36.90286,-6.07139 2026-07-14 {'highway': 'speed_camera', 'maxspeed': '70'}
 - `osm:n13622823996` 40.71435,-3.79364 2026-03-06 {'highway': 'speed_camera', 'maxspeed': '80'}
 - `osm:n13624945402` 39.49454,-0.42485 2026-03-07 {'direction': '230', 'highway': 'speed_camera', 'maxspeed': '80'}
-- `osm:n13981133081` 40.43454,-2.51937 2026-07-01 {'highway': 'speed_camera'}
-- `osm:n14116965974` 41.77296,2.73971 2026-08-24 {'highway': 'speed_camera'}
-- `osm:n14169137330` 37.33157,-5.84046 2026-09-10 {'direction': '280', 'highway': 'speed_camera', 'maxspeed': '30'}
 - `osm:n14367109504` 38.34068,-0.57628 2026-11-11 {'highway': 'speed_camera', 'maxspeed': '120'}
-- `osm:n14413579024` 37.32279,-5.98412 2026-11-24 {'direction': '325', 'highway': 'speed_camera', 'maxspeed': '100'}
-- `osm:n264335241` 41.84250,-8.78153 2017-01-09 {'highway': 'speed_camera', 'maxspeed': '100', 'name': 'Radar Móvel (ocasional)'}
-- `osm:n264335334` 41.87490,-8.78504 2024-08-24 {'highway': 'speed_camera', 'maxspeed': '100', 'name': 'Radar Móvel (ocasional)'}
-- `osm:n264337457` 41.82320,-8.79591 2019-03-15 {'highway': 'speed_camera', 'name': 'Radar móvel (ocasional)'}
-- `osm:n264337800` 41.74223,-8.79530 2019-04-13 {'highway': 'speed_camera', 'maxspeed': '100', 'name': 'Radar Móvel (ocasional)'}
-- `osm:n264340623` 41.78023,-8.64685 2014-08-07 {'highway': 'speed_camera', 'maxspeed': '120'}
-- `osm:n264341821` 41.78021,-8.64719 2014-08-07 {'highway': 'speed_camera', 'maxspeed': '120'}
-- `osm:n269389951` 41.07698,-8.57783 2023-12-02 {'direction': 'forward', 'highway': 'speed_camera'}
+- `osm:n14493194065` 38.38995,-4.95766 2026-12-15 {'highway': 'speed_camera', 'maxspeed': '70'}
 - `osm:n3714381772` 41.19705,-8.58875 2019-10-30 {'highway': 'speed_camera', 'maxspeed': '120'}
-- `osm:n3895341424` 41.58294,-8.43549 2015-12-16 {'highway': 'speed_camera', 'name': 'Radar Móvel (ocasional)'}
-- `osm:n3928335805` 41.91075,-8.78970 2016-03-22 {'highway': 'speed_camera', 'name': 'Radar Móvel (ocasional)'}
-- `osm:n4139225820` 38.74338,-9.18249 2025-12-12 {'direction': 'forward', 'highway': 'speed_camera', 'maxspeed': '80', 'note': 'F080387442', 'ref': 'PT_FIXO 80'}
-- `osm:n4466380112` 39.40124,-9.14677 2020-05-25 {'direction': 'backward', 'highway': 'speed_camera', 'maxspeed': '50'}
+- `osm:n4139225820` 38.74338,-9.18249 2026-12-16 {'direction': 'forward', 'highway': 'speed_camera', 'maxspeed': '80', 'note': 'F080387442', 'ref': 'PT_FIXO 80'}
 - `osm:n4592386393` 38.75393,-9.20888 2025-12-12 {'highway': 'speed_camera', 'maxspeed': '70', 'note': 'F070390463', 'ref': 'PT_FIXO 70'}
-- `osm:n4698880956` 41.65974,-8.78161 2017-02-22 {'highway': 'speed_camera', 'name': 'Radar móvel (ocasional)'}
-- `osm:n4929212006` 41.58776,-8.43695 2017-06-21 {'highway': 'speed_camera', 'name': 'Radar móvel (ocasional)'}
-- `osm:n4951074009` 41.77849,-8.78605 2017-07-04 {'highway': 'speed_camera', 'maxspeed': '120'}
-- `osm:n4951074010` 41.77857,-8.78599 2017-07-04 {'highway': 'speed_camera', 'maxspeed': '120'}
-- `osm:n4951087394` 41.74549,-8.79936 2019-04-13 {'highway': 'speed_camera', 'maxspeed': '120'}
-- `osm:n4951087395` 41.74553,-8.79924 2017-07-04 {'highway': 'speed_camera', 'maxspeed': '120'}
-- `osm:n5173046493` 41.57064,-8.42537 2017-10-17 {'highway': 'speed_camera', 'name': 'Radar Móvel (ocasional)'}
-- `osm:n5431530821` 39.59511,-9.06701 2018-02-23 {'highway': 'speed_camera'}
-- `osm:n5431530822` 39.58779,-9.07092 2018-02-23 {'highway': 'speed_camera'}
-- `osm:n5431539851` 39.58098,-9.07255 2022-04-10 {'direction': '-170', 'highway': 'speed_camera'}
-- `osm:n5431539852` 39.58614,-9.07093 2018-05-18 {'direction': '360', 'highway': 'speed_camera'}
-- `osm:n5435143127` 37.97168,-8.82383 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26'}
-- `osm:n5435143128` 37.97356,-8.81231 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26'}
-- `osm:n5435143130` 37.97924,-8.79736 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26'}
-- `osm:n5435143131` 37.98589,-8.78106 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26'}
-- `osm:n5435143132` 37.99241,-8.76678 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26'}
-- `osm:n5435143133` 37.99673,-8.75577 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26'}
-- `osm:n5435143134` 37.99848,-8.74986 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26'}
-- `osm:n5435143136` 38.01572,-8.81899 2019-10-30 {'direction': '180', 'highway': 'speed_camera', 'ref': 'A-26/1'}
-- `osm:n5435143137` 38.03505,-8.80434 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26/1'}
-- `osm:n5435143138` 38.04518,-8.79518 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26/1'}
-- `osm:n5435143139` 38.05174,-8.79142 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26/1'}
-- `osm:n5435143140` 38.05748,-8.78984 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26/1'}
-- `osm:n5435143141` 38.06864,-8.78346 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26/1'}
-- `osm:n5733795331` 37.97096,-8.82608 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26/1'}
-- `osm:n5733795332` 37.97047,-8.82641 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26/1'}
-- `osm:n5733807632` 38.00329,-8.82837 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A--26/1'}
-- `osm:n5733807636` 38.05181,-8.79122 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26/1'}
-- `osm:n5733807637` 38.05729,-8.78971 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26/1'}
-- `osm:n5733807639` 38.06431,-8.78608 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26/1'}
-- `osm:n5733807640` 38.06960,-8.78309 2018-07-02 {'direction': '360', 'highway': 'speed_camera', 'ref': 'A-26/1'}
 - `osm:n6701045442` 37.03824,-7.94992 2025-12-12 {'direction': 'forward', 'highway': 'speed_camera', 'maxspeed': '70', 'note': 'F070387428', 'ref': 'PT_FIXO 70'}
-- `osm:n7274146099` 41.15276,-8.63263 2023-10-01 {'highway': 'speed_camera'}
 - `osm:n10635057610` 40.22128,-8.43944 2025-12-15 {'direction': 'forward', 'highway': 'speed_camera', 'maxspeed': '60', 'note': 'F060390407', 'ref': 'PT_FIXO 60'}
 - `osm:n11206091734` 38.79211,-9.16870 2025-12-12 {'direction': 'forward', 'highway': 'speed_camera', 'maxspeed': '90', 'note': 'F080390478', 'ref': 'PT_FIXO 80'}
 - `osm:n11223504298` 38.72497,-9.15482 2025-12-15 {'direction': 'forward', 'highway': 'speed_camera', 'maxspeed': '50', 'note': 'F050387414', 'ref': 'PT_FIXO 50'}
-- `osm:n11390616197` 41.07712,-8.57788 2023-12-02 {'direction': 'forward', 'highway': 'speed_camera'}
-- `osm:n11390616200` 41.07676,-8.57800 2023-12-02 {'direction': '270', 'highway': 'speed_camera', 'note': 'Localização do radar'}
-- `osm:n11983575437` 38.73699,-9.00936 2024-06-15 {'description': 'Fim da velocidade média', 'highway': 'speed_camera', 'maxspeed': '120'}
-- `osm:n12243850289` 40.44427,-8.51643 2026-09-07 {'description': 'Average Speed Limit Sign. National Sign Code is H42. Speed limit is 120 km/h.', 'highway': 'speed_camera', 'maxspeed': '120'}
+- `osm:n11983575437` 38.73704,-9.00930 2026-12-04 {'description': 'Fim da velocidade média', 'highway': 'speed_camera', 'maxspeed': '120'}
+- `osm:n14452170818` 38.73711,-9.00923 2026-12-04 {'description': 'Fim da velocidade média', 'highway': 'speed_camera', 'maxspeed': '120'}
 - `osm:r6309920` 40.59356,-3.58233  {'enforcement': 'maxspeed', 'maxspeed': '120'}
 - `osm:r7228775` 40.72944,0.59212  {'enforcement': 'maxspeed', 'maxspeed': '90'}
 - `osm:r7778337` 41.53876,0.45392  {'enforcement': 'maxspeed', 'maxspeed': '120'}
@@ -355,7 +302,6 @@
 - `osm:r15824408` 36.54663,-4.66933  {'enforcement': 'maxspeed', 'maxspeed': '50'}
 - `osm:r15896698` 38.02615,-3.77256  {'enforcement': 'maxspeed', 'maxspeed': '90'}
 - `osm:r18375567` 43.25587,-4.06522  {'enforcement': 'traffic_signals', 'name': 'Control semafórico del túnel'}
-- `osm:r19583152` 42.66137,-5.62451  {'enforcement': 'maxspeed', 'maxspeed': '90'}
 - `osm:r19669928` 42.24806,-8.69454  {'enforcement': 'maxspeed', 'maxspeed': '100'}
 - `osm:r19685367` 42.19508,2.52653  {'enforcement': 'maxspeed', 'maxspeed': '100'}
 - `osm:r19685448` 41.53980,1.85767  {'enforcement': 'maxspeed', 'maxspeed': '100'}
@@ -363,30 +309,11 @@
 - `osm:r20135745` 40.95325,-0.22787  {'enforcement': 'maxspeed', 'maxspeed': '90'}
 - `osm:r20144509` 42.23925,-4.92474  {'enforcement': 'maxspeed', 'maxspeed': '90'}
 - `osm:r20156679` 41.68635,-0.95408  {'enforcement': 'maxspeed', 'maxspeed': '120'}
-- `osm:r20261325` 41.59535,1.56065  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '120'}
-- `osm:r20278812` 41.83735,2.74897  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '120'}
-- `osm:r20279058` 41.83567,2.74917  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '120'}
-- `osm:r20282436` 41.48784,2.07814  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '100'}
-- `osm:r20282464` 41.50843,2.13273  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '100'}
-- `osm:r20282500` 41.54910,2.22658  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '100'}
-- `osm:r20282540` 41.58389,2.29803  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '120'}
-- `osm:r20282560` 41.46104,2.01187  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '80'}
-- `osm:r20285921` 41.48871,2.05997  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '110'}
-- `osm:r20285975` 41.56087,2.23546  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '80'}
-- `osm:r20285986` 41.75779,1.85642  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '120'}
-- `osm:r20285989` 41.76514,1.86876  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '120'}
-- `osm:r20286002` 41.79710,1.92491  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '120'}
-- `osm:r20286017` 41.88121,2.02908  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '120'}
-- `osm:r20286060` 41.90107,2.08777  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '120'}
-- `osm:r20286082` 41.94923,2.29082  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '120'}
-- `osm:r20286231` 42.05354,2.30362  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '90'}
-- `osm:r20286241` 42.04587,2.29345  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '90'}
-- `osm:r20286289` 42.06962,2.34558  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '80'}
-- `osm:r20287187` 42.12349,2.41870  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '80'}
-- `osm:r20287229` 41.50228,2.14382  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '120'}
-- `osm:r20289440` 42.12713,2.43904  {'description': 'Ubicación itinerante radar de remolque (móvil).', 'enforcement': 'maxspeed', 'maxspeed': '80'}
 - `osm:r20305869` 41.26621,1.55228  {'enforcement': 'maxspeed', 'maxspeed': '90'}
 - `osm:r20347059` 41.31355,2.06829  {'enforcement': 'maxspeed', 'maxspeed': '100'}
 - `osm:r20362061` 43.23464,-2.02748  {'enforcement': 'maxspeed', 'maxspeed': '80'}
 - `osm:r20962638` 43.32288,-2.98118  {'enforcement': 'maxspeed', 'maxspeed': '30'}
 - `osm:r21426823` 37.03824,-7.94992  {'enforcement': 'maxspeed', 'maxspeed': '70'}
+- `osm:r22772459` 38.72497,-9.15482  {'enforcement': 'maxspeed', 'maxspeed': '50'}
+- `osm:r22773218` 40.22128,-8.43944  {'enforcement': 'maxspeed', 'maxspeed': '60'}
+- `osm:r22977536` 41.19705,-8.58875  {'enforcement': 'maxspeed', 'maxspeed': '120'}
