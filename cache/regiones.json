@@ -1105,6 +1105,10 @@
   "mu": "Alhaurín de la Torre",
   "pr": "Málaga"
  },
+ "36.673,-4.560": {
+  "mu": "Alhaurín de la Torre",
+  "pr": "Málaga"
+ },
  "36.676,-4.534": {
   "mu": "Alhaurín de la Torre",
   "pr": "Málaga"
@@ -1560,6 +1564,14 @@
   "pr": "Málaga"
  },
  "36.823,-2.258": {
+  "mu": "Almería",
+  "pr": "Almería"
+ },
+ "36.825,-2.513": {
+  "mu": "Almería",
+  "pr": "Almería"
+ },
+ "36.825,-2.524": {
   "mu": "Almería",
   "pr": "Almería"
  },
@@ -16894,6 +16906,10 @@
  "42.704,-2.958": {
   "mu": "Miranda de Ebro",
   "pr": "Burgos"
+ },
+ "42.709,-5.611": {
+  "mu": "Garrafe de Torío",
+  "pr": "León"
  },
  "42.710,-2.870": {
   "mu": "Armiñón",
