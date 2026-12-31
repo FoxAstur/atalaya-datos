@@ -1,15 +1,15 @@
-# Auditoría 2026-12-31T12:32:12+00:00
+# Auditoría 2026-12-31T21:43:08+00:00
 
 ## Resumen
 
 - comprobados_pk: 1223
 - comprobados_sentido_pk: 1007
 - con_ref: 1466
-- con_rumbo: 2801
+- con_rumbo: 2802
 - con_via: 3670
 - osm_camaras: 5787
 - osm_sin_nuestro: 103
-- tramos: 376
+- tramos: 378
 
 | Tipo | Hallazgos | Graves |
 |---|---:|---:|
